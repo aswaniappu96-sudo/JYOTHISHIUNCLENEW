@@ -366,6 +366,59 @@ class JU_I18n {
 		update_option( 'ju_slide3_yatra', '1', false );
 	}
 
+	/**
+	 * Rewrite saved English "Kundli/Kundali/Kundili" labels to "Horoscope".
+	 */
+	public static function migrate_kundli_to_horoscope() {
+		if ( get_option( 'ju_kundli_to_horoscope_v2' ) ) {
+			return;
+		}
+
+		$all = self::get_all();
+		if ( empty( $all['en'] ) || ! is_array( $all['en'] ) ) {
+			update_option( 'ju_kundli_to_horoscope_v2', '1', false );
+			return;
+		}
+
+		$changed = false;
+		foreach ( $all['en'] as $key => $value ) {
+			if ( ! is_string( $value ) || '' === $value ) {
+				continue;
+			}
+			$next = preg_replace( '/\bKundilis\b/', 'Horoscopes', $value );
+			$next = preg_replace( '/\bKundili\b/', 'Horoscope', $next );
+			$next = preg_replace( '/\bkundilis\b/', 'horoscopes', $next );
+			$next = preg_replace( '/\bkundili\b/', 'horoscope', $next );
+			$next = preg_replace( '/\bKundalis\b/', 'Horoscopes', $next );
+			$next = preg_replace( '/\bKundali\b/', 'Horoscope', $next );
+			$next = preg_replace( '/\bkundalis\b/', 'horoscopes', $next );
+			$next = preg_replace( '/\bkundali\b/', 'horoscope', $next );
+			$next = preg_replace( '/\bKundlis\b/', 'Horoscopes', $next );
+			$next = preg_replace( '/\bKundli\b/', 'Horoscope', $next );
+			$next = preg_replace( '/\bkundlis\b/', 'horoscopes', $next );
+			$next = preg_replace( '/\bkundli\b/', 'horoscope', $next );
+			$next = str_replace(
+				'Free horoscope, matching, daily horoscope',
+				'Free horoscope, matching, daily forecast',
+				$next
+			);
+			$next = str_replace(
+				'Free Horoscope, matching, daily Horoscope',
+				'Free Horoscope, matching, daily forecast',
+				$next
+			);
+			if ( $next !== $value ) {
+				$all['en'][ $key ] = $next;
+				$changed           = true;
+			}
+		}
+
+		if ( $changed ) {
+			update_option( self::OPTION_KEY, $all, false );
+		}
+		update_option( 'ju_kundli_to_horoscope_v2', '1', false );
+	}
+
 	public static function rest() {
 		$out = array();
 		foreach ( self::locale_ids() as $locale ) {

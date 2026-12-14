@@ -85,7 +85,7 @@ const en = {
   "hero.popCareer": "Career",
   "hero.popBusiness": "Business",
   "hero.popFinance": "Finance",
-  "hero.popKundli": "Kundli",
+  "hero.popKundli": "Horoscope",
   "hero.popVastu": "Vastu",
   "stat.years": "Years of tradition",
   "stat.languages": "Languages",
@@ -103,7 +103,7 @@ const en = {
   "strip.dailyTitle": "Daily",
   "strip.daily": "horoscope",
   "strip.kundliTitle": "Get free",
-  "strip.kundli": "Kundli",
+  "strip.kundli": "Horoscope",
   "astro.kicker": "Live video consulting",
   "astro.title": "Talk to an Astrologer Now",
   "astro.lead": "Talk to an Astrologer",
@@ -145,7 +145,7 @@ const en = {
   "tab.astrologyHeading": "Astrology consulting",
   "tab.astrologyLead": "Astrology",
   "tab.astrologyAccent": "consulting",
-  "tab.astrologyCopy": "Personal video sessions for Kundli, Prashna, matchmaking, family questions, and planetary remedies.",
+  "tab.astrologyCopy": "Personal video sessions for Horoscope, Prashna, matchmaking, family questions, and planetary remedies.",
   "tab.horoscopeHeading": "Free horoscope tools",
   "tab.horoscopeLead": "Free horoscope",
   "tab.horoscopeAccent": "tools",
@@ -177,7 +177,7 @@ const en = {
   "consult.ctaTitle": "Still have questions?",
   "consult.ctaCopy": "Talk to our astrologers and get personalized guidance for your life.",
   "svcOffer.book": "Tap to book",
-  "svcOffer.kundli": "Kundli Reading",
+  "svcOffer.kundli": "Horoscope Reading",
   "consult.book": "View Astrologers",
   "consult.video": "Live video",
   "consult.highlight": "Most booked",
@@ -204,7 +204,7 @@ const en = {
   "daily.kicker": "Free astrology tools",
   "daily.lead": "Explore Your",
   "daily.accent": "Astrology",
-  "daily.copy": "Free kundli, matching, daily horoscope, and calculators. Full charts and remedies are on video.",
+  "daily.copy": "Free horoscope, matching, daily forecast, and calculators. Full charts and remedies are on video.",
   "daily.select": "Select your rashi",
   "daily.vedic": "Vedic · Sidereal",
   "daily.wheel": "Zodiac wheel · Today",
@@ -217,8 +217,8 @@ const en = {
   "daily.health": "Health",
   "daily.lucky": "Lucky colour",
   "daily.number": "Number",
-  "daily.tabKundli": "Free Kundli",
-  "daily.tabMatch": "Kundli Match",
+  "daily.tabKundli": "Free Horoscope",
+  "daily.tabMatch": "Horoscope Match",
   "daily.tabHoroscope": "Horoscope",
   "daily.tabRashi": "Rashi Calculator",
   "daily.tabNakshatra": "Nakshatra Calculator",
@@ -236,16 +236,16 @@ const en = {
   "daily.tithi": "Tithi",
   "daily.lifePath": "Life path",
   "daily.nameNo": "Name number",
-  "daily.outline": "Free outline only. A full kundli, matching, or chart is read on video with birth details.",
+  "daily.outline": "Free outline only. A full horoscope, matching, or chart is read on video with birth details.",
   "daily.matchScore": "Match score",
-  "daily.readingTitle": "Personalized Kundali reading",
+  "daily.readingTitle": "Personalized Horoscope reading",
   "daily.birthDetails": "Name and birth details",
   "daily.moonSign": "Moon sign",
   "daily.overview": "Overview",
   "daily.personality": "Personality",
   "daily.strengths": "Strengths",
   "daily.relationships": "Relationships",
-  "daily.generalNote": "This is a general astrological interpretation from your birth-chart outline. It is not a full kundli, and it is not medical, legal, or financial advice. A MaharshiOm astrologer can read the complete chart on a call, chat, or video.",
+  "daily.generalNote": "This is a general astrological interpretation from your birth-chart outline. It is not a full horoscope, and it is not medical, legal, or financial advice. A MaharshiOm astrologer can read the complete chart on a call, chat, or video.",
   "daily.callConsult": "Call Consultation",
   "daily.chatConsult": "Chat Consultation",
   "daily.videoConsult": "Video Consultation",
@@ -289,7 +289,7 @@ const en = {
   "qs.drag": "drag",
   "qs.foot": "Premium • Secure • Instant",
   "qs.kundli1": "Free",
-  "qs.kundli2": "Kundli",
+  "qs.kundli2": "Horoscope",
   "qs.daily1": "Daily",
   "qs.daily2": "Horoscope",
   "qs.yatra1": "Temple",
@@ -429,7 +429,7 @@ const en = {
   "review.kicker": "50,000+ Families • Verified Reviews",
   "review.lead": "What",
   "review.accent": "families say",
-  "review.copy": "Real consultations, real poojas, real yatra. Each review is from a family we guided — kundli, prashna, homam or temple travel.",
+  "review.copy": "Real consultations, real poojas, real yatra. Each review is from a family we guided — horoscope, prashna, homam or temple travel.",
   "review.view": "View all reviews",
   "review.of5": "/5",
   "review.count": "{n} reviews",
@@ -447,7 +447,7 @@ const en = {
   "review.verified": "Verified",
   "review.trusted": "Family trusted",
   "review.helpfulQ": "Was this helpful for your decision?",
-  "review.catKundli": "Kundli",
+  "review.catKundli": "Horoscope",
   "review.catPrashna": "Prashna",
   "review.catPooja": "Pooja",
   "review.catYatra": "Yatra",
@@ -458,7 +458,7 @@ const en = {
   "about.lead": "A family of",
   "about.accent": "traditional",
   "about.rest": "astrologers",
-  "about.body": "Video consulting for Kundli, Prashna, matchmaking, family guidance, and remedies. Pooja and homam arranged with care. Spiritual products by private enquiry. Temple yatra notes for darshan. Offline poojas available. Service is worldwide.",
+  "about.body": "Video consulting for Horoscope, Prashna, matchmaking, family guidance, and remedies. Pooja and homam arranged with care. Spiritual products by private enquiry. Temple yatra notes for darshan. Offline poojas available. Service is worldwide.",
   "about.statYears": "500+ years",
   "about.statOnline": "Online worldwide",
   "about.statOffline": "Offline poojas available",
@@ -520,7 +520,7 @@ const en = {
   "trust.copy": "Rooted in ancient wisdom, delivered with modern care. A circle of verified guides devoted to your journey.",
   "pop.expand": "Personalized guidance rooted in Vedic principles. Open this topic with a verified astrologer.",
   "pop.kicker": "Popular Astrology Services",
-  "pop.kundli": "Kundli Reading",
+  "pop.kundli": "Horoscope Reading",
   "pop.kundliCopy": "Understand your birth chart",
   "pop.prashna": "Prashna",
   "pop.prashnaCopy": "Ask a specific question",
@@ -575,7 +575,7 @@ const en = {
   "enquiry.faqTitle": "Frequently asked questions",
   "enquiry.faqCopy": "Answers about consultations, astrologers, video, and payments.",
   "faq.q1": "What is an astrology consultation?",
-  "faq.a1": "A personal session with a MaharshiOm astrologer. You share your question and birth details, then receive guidance on kundli, prashna, matching, career, family, vastu, or remedies — by chat, call, or video.",
+  "faq.a1": "A personal session with a MaharshiOm astrologer. You share your question and birth details, then receive guidance on horoscope, prashna, matching, career, family, vastu, or remedies — by chat, call, or video.",
   "faq.q2": "How do I choose an astrologer?",
   "faq.a2": "Open Talk to an Astrologer Now. Use All, Online Now, Top Rated, or New Astrologers, or pick a guidance topic. Read the profile, then start Chat, Call, or Video.",
   "faq.q3": "Are MaharshiOm astrologers verified?",
@@ -620,8 +620,8 @@ const en = {
   "footer.video": "Video Consultation",
   "footer.categories": "Categories",
   "footer.astrology": "Astrology",
-  "footer.kundli": "Free Kundli",
-  "footer.match": "Kundli Matching",
+  "footer.kundli": "Free Horoscope",
+  "footer.match": "Horoscope Matching",
   "footer.horoscope": "Horoscope",
   "footer.rashi": "Rashi",
   "footer.nakshatra": "Nakshatra",
@@ -3832,6 +3832,23 @@ export function isLocale(value: string | null | undefined): value is Locale {
 
 export type I18nOverrides = Partial<Record<Locale, Partial<Record<string, string>>>>;
 
+/** English UI uses "Horoscope" wherever older copy still says Kundli / Kundali / Kundili. */
+export function englishHoroscopeWords(text: string) {
+  return text
+    .replace(/\bKundilis\b/g, "Horoscopes")
+    .replace(/\bKundili\b/g, "Horoscope")
+    .replace(/\bkundilis\b/g, "horoscopes")
+    .replace(/\bkundili\b/g, "horoscope")
+    .replace(/\bKundalis\b/g, "Horoscopes")
+    .replace(/\bKundali\b/g, "Horoscope")
+    .replace(/\bkundalis\b/g, "horoscopes")
+    .replace(/\bkundali\b/g, "horoscope")
+    .replace(/\bKundlis\b/g, "Horoscopes")
+    .replace(/\bKundli\b/g, "Horoscope")
+    .replace(/\bkundlis\b/g, "horoscopes")
+    .replace(/\bkundli\b/g, "horoscope");
+}
+
 export function translate(
   locale: Locale,
   key: keyof typeof en,
@@ -3845,5 +3862,6 @@ export function translate(
       text = text.replace(`{${name}}`, String(value));
     }
   }
-  return rewriteBrandText(decodeWpText(text));
+  text = rewriteBrandText(decodeWpText(text));
+  return locale === "en" ? englishHoroscopeWords(text) : text;
 }
