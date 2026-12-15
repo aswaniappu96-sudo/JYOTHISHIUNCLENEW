@@ -1,5 +1,5 @@
 export const ASTROLOGER_SERVICES = [
-  { title: "Kundli", hint: "Birth-chart reading" },
+  { title: "Jathakam", hint: "Birth-chart reading" },
   { title: "Prashna", hint: "Question-based predictions" },
   { title: "Matchmaking", hint: "Guna milan" },
   { title: "Family guidance", hint: "Finance, career & marriage" },

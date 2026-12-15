@@ -66,8 +66,10 @@ export function publicSpecialtyLine(text: string): string {
   const mapped = stripPublicPrices(text || "")
     .replace(/ashtamangala\s*prasnam/gi, "Prashna")
     .replace(/thamboola\s*prasnam/gi, "Prashna")
-    .replace(/jathakam(?:\s*analysis)?/gi, "Kundli")
-    .replace(/jathaka(?:\s*analysis)?/gi, "Kundli")
+    .replace(/jathakam(?:\s*analysis)?/gi, "Jathakam")
+    .replace(/jathaka(?:\s*analysis)?/gi, "Jathakam")
+    .replace(/\bkundali\b/gi, "Jathakam")
+    .replace(/\bkundli\b/gi, "Jathakam")
     .replace(/prasnam/gi, "Prashna")
     .replace(/porutham(?:\s*\(horoscope matching\))?/gi, "Matchmaking")
     .replace(/\s*[|/·,]\s*/g, " · ");
@@ -83,7 +85,8 @@ export function publicServiceName(title: string): string {
   const lower = t.toLowerCase();
   if (/ashtamangala/.test(lower)) return "Prashna";
   if (/porutham|guna milan|matchmaking/.test(lower)) return "Matchmaking";
-  if (/jathak|kundli|birth.?chart/.test(lower)) return "Kundli";
+  if (/jathak|kundli|kundali|birth.?chart/.test(lower) && !/match|porutham|guna/.test(lower)) return "Jathakam";
+  if (/^horoscope$/.test(lower)) return "Horoscope";
   if (/prasnam|prashna/.test(lower)) return "Prashna";
   if (/parihara|remed/.test(lower)) return "Remedies";
   if (/family/.test(lower)) return "Family guidance";
@@ -143,10 +146,10 @@ function consultDuration(label: string, minutes?: number) {
   return 30;
 }
 
-/** Home consultation accordion anchor for Kundli, Prashna, and the other readings. */
+/** Home consultation accordion anchor for Horoscope, Prashna, and the other readings. */
 export function consultPanelAnchor(label: string): string {
   const key = (label || "").toLowerCase();
-  if (/kundli|kundali|jathak|birth/.test(key)) return "svc-kundli";
+  if (/kundli|kundali|jathak|birth|^horoscope$|horoscope reading/.test(key) && !/match/.test(key)) return "svc-kundli";
   if (/prashna|prasna|ashtamangala|thamboola/.test(key)) return "svc-prashna";
   if (/match|porutham|guna/.test(key)) return "svc-matchmaking";
   if (/family/.test(key)) return "svc-family";
@@ -162,7 +165,7 @@ export function consultPanelHref(label: string): string {
 /** Popular Astrology Services accordion id — Family guidance opens Life Guidance. */
 export function popularAccordionId(label: string): string {
   const key = (label || "").toLowerCase();
-  if (/kundli|birth|jathak/.test(key)) return "pop-kundli";
+  if ((/kundli|kundali|birth|jathak/.test(key) || /^horoscope$/.test(key.trim())) && !/match/.test(key)) return "pop-kundli";
   if (/match|marriage|love/.test(key)) return "pop-marriage";
   if (/prashna/.test(key)) return "pop-prashna";
   if (/remed/.test(key)) return "pop-remedies";
