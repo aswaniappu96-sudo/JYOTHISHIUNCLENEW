@@ -1,7 +1,6 @@
 import { AboutTeaser } from "@/components/home/AboutTeaser";
 import { AstrologyConsultingSection } from "@/components/home/AstrologyConsultingSection";
 import { AstrologersSection } from "@/components/home/AstrologersSection";
-import { BecomeAstrologerSection } from "@/components/home/BecomeAstrologerSection";
 import { BlogSection } from "@/components/home/BlogSection";
 import { ConsultationSection } from "@/components/home/ConsultationSection";
 import { CtaSection } from "@/components/home/CtaSection";
@@ -38,7 +37,6 @@ export default async function HomePage() {
           phone={data.settings.phone_number}
           whatsapp={data.settings.whatsapp_number}
         />
-        <BecomeAstrologerSection image={data.settings.join_image} />
         <DailyHoroscope phone={data.settings.phone_number} whatsapp={data.settings.whatsapp_number} />
         <ConsultationSection
           settings={data.settings}
