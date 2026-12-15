@@ -239,7 +239,7 @@ export function Header({
     >
       <div className="flex h-10 items-center justify-between gap-3 bg-[#1A1106] px-4 md:px-8 lg:px-10">
         <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#e5c378] sm:text-[11px]">Follow</p>
-        <SocialLinks instagram={instagram} facebook={facebook} youtube={youtube} iconClassName="h-8 w-8" />
+        <SocialLinks instagram={instagram} facebook={facebook} youtube={youtube} variant="gold" iconClassName="h-8 w-8" />
       </div>
       <div className="relative flex h-16 w-full items-center justify-between px-4 md:h-20 md:px-8 lg:px-10">
         <Link href="/" className="relative z-10 flex h-full min-w-0 max-w-[74vw] items-center sm:max-w-[320px] lg:max-w-[380px]">
@@ -387,7 +387,7 @@ export function Header({
         <nav className="max-h-[70vh] overflow-y-auto border-t border-outline-variant/60 bg-surface-lowest px-5 py-4 xl:hidden" aria-label="Mobile">
           <div className="mb-4 flex items-center justify-between rounded-2xl bg-[#1A1106] px-3 py-2.5">
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#e5c378]">Follow</p>
-            <SocialLinks instagram={instagram} facebook={facebook} youtube={youtube} iconClassName="h-9 w-9" />
+            <SocialLinks instagram={instagram} facebook={facebook} youtube={youtube} variant="gold" iconClassName="h-9 w-9" />
           </div>
           <div className="flex flex-col gap-3 text-sm font-medium tracking-wide text-primary">
             {primaryNav.map((item) =>
