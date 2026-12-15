@@ -53,11 +53,12 @@ class JU_REST_Serialize {
 			self::card( $post ),
 			array(
 				'location'         => self::public_text( (string) self::meta( $post->ID, 'location' ) ),
+				'deity'            => self::public_text( (string) self::meta( $post->ID, 'deity' ) ),
 				'full_description' => self::html_meta( $post->ID, 'full_description', $post->post_content ),
 				'pooja_ids'        => self::temple_pooja_ids( $post->ID ),
 				'i18n'             => self::i18n_pack(
 					$post->ID,
-					array( 'title', 'location', 'short_description', 'full_description' ),
+					array( 'title', 'deity', 'location', 'short_description', 'full_description' ),
 					array( 'full_description' )
 				),
 			)

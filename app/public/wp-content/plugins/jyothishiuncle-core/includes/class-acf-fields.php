@@ -113,6 +113,7 @@ class JU_ACF_Fields {
 			'vendor',
 			array(
 				array( 'name' => 'title', 'label' => 'Title', 'type' => 'text' ),
+				array( 'name' => 'deity', 'label' => 'Deity name', 'type' => 'text' ),
 				array( 'name' => 'location', 'label' => 'Location', 'type' => 'text' ),
 				array( 'name' => 'short_description', 'label' => 'Short description', 'type' => 'textarea' ),
 				array( 'name' => 'full_description', 'label' => 'Full description', 'type' => 'wysiwyg' ),
@@ -292,6 +293,7 @@ class JU_ACF_Fields {
 				'key'      => 'group_ju_vendor',
 				'title'    => 'Pooja temple details',
 				'fields'   => array(
+					self::field( 'field_vendor_deity', 'deity', 'Deity name', 'text', 'Example: Lord Ganesha. Translate it in the language tabs.' ),
 					self::field( 'field_vendor_location', 'location', 'Temple / place', 'text', 'Shown on the pooja page and in the booking form.' ),
 					self::field( 'field_vendor_short', 'short_description', 'Short description', 'textarea', 'One or two sentences for the pooja page list.' ),
 					self::field( 'field_vendor_full', 'full_description', 'Full description', 'wysiwyg', 'Optional extra notes about this pooja temple.' ),
