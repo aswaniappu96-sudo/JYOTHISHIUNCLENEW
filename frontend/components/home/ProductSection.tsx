@@ -191,10 +191,10 @@ export function ProductSection({
                   <h3 className="mt-2 font-serif text-[20px] leading-snug text-[#1A1106]">{title}</h3>
                   {summary ? <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-[#6b5a42]">{summary}</p> : null}
                   <p className="mt-2 text-[12px] font-medium text-emerald-700">● {stockLine(product.availability, t("store.ready"), t("store.order"), t("store.enquire"))}</p>
-                  <div className="mt-auto flex items-center gap-2 pt-4">
+                  <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
                     <Link
                       href={`/product/${product.slug}`}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#EAD9B0] bg-white/80 px-3 py-2 text-[12px] font-semibold text-[#6b4a12] transition hover:bg-white"
+                      className="inline-flex min-h-10 flex-1 basis-[7.5rem] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#EAD9B0] bg-white/80 px-3 py-2 text-[12px] font-semibold text-[#6b4a12] transition hover:bg-white"
                     >
                       <EyeGlyph /> {t("store.viewBtn")}
                     </Link>
@@ -203,14 +203,14 @@ export function ProductSection({
                         href={waHref}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#b7cbb4] bg-white/70 px-3 py-2 text-[12px] font-semibold text-[#4a6b4a] transition hover:bg-white"
+                        className="inline-flex min-h-10 flex-1 basis-[7.5rem] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#b7cbb4] bg-white/70 px-3 py-2 text-[12px] font-semibold text-[#4a6b4a] transition hover:bg-white"
                       >
                         <ChatGlyph /> {t("store.chat")}
                       </a>
                     ) : null}
                     <ProductEnquiryButton
                       product={product}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#E9C07A] px-3 py-2 text-[12px] font-semibold text-[#1E160E] transition hover:bg-[#E0B46D]"
+                      className="inline-flex min-h-10 flex-1 basis-[7.5rem] items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#E9C07A] px-3 py-2 text-[12px] font-semibold text-[#1E160E] transition hover:bg-[#E0B46D]"
                     >
                       <BagGlyph /> {t("store.buy")}
                     </ProductEnquiryButton>
