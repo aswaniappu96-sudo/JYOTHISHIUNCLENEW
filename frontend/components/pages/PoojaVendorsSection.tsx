@@ -2,6 +2,7 @@
 
 import { SectionEyebrow, SectionHeading } from "@/components/home/SectionHeading";
 import { usePortal } from "@/components/portal/PortalProvider";
+import { usePrefs } from "@/components/prefs/PrefsProvider";
 import { stripHtml } from "@/lib/html";
 import { liveCatalogPhoto } from "@/lib/catalogImages";
 import { imageSrc } from "@/lib/media";
@@ -36,21 +37,23 @@ export function PoojaVendorsSection({
   embed?: boolean;
 }) {
   const { openPooja } = usePortal();
+  const { locale, t } = usePrefs();
+  const templesTitle = locale === "ta" ? t("temple.marquee") : "Pooja Temples";
   if (!vendors.length) return null;
 
   return (
     <section id="pooja-temples" className={embed ? "scroll-mt-28 space-y-4" : "scroll-mt-28 space-y-8"}>
       {embed ? (
         <div className="space-y-2">
-          <SectionEyebrow>Pooja temples</SectionEyebrow>
+          <SectionEyebrow>{templesTitle}</SectionEyebrow>
           <p className="text-sm leading-relaxed text-on-surface-variant">
             Pooja can be arranged through various temples. Choose a temple in the booking form for an online or offline ritual.
           </p>
         </div>
       ) : (
         <SectionHeading
-          eyebrow="Pooja temples"
-          title="Pooja Temples"
+          eyebrow={templesTitle}
+          title={templesTitle}
           badge="Temples"
           copy="Choose a temple to book. The booking form opens with that temple selected."
         />

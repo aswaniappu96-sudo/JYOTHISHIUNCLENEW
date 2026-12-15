@@ -58,7 +58,7 @@ function ju_privacy_html( $address = '', $phone = '', $email = '' ) {
 <p>We use your information for the following purposes:</p>
 <p>a) To create and manage your account and verify your identity via OTP.</p>
 <p>b) To provide our services - To perform Pooja on your behalf with correct Name and Gotra, to deliver products to your address, to confirm Yatra bookings, and to connect you with an astrologer via Call / Chat / Video.</p>
-<p>c) To personalize your experience and generate your Kundli / Horoscope.</p>
+<p>c) To personalize your experience and generate your Horoscope.</p>
 <p>d) To process payments and prevent fraud.</p>
 <p>e) To communicate with you - order updates, Pooja photos/videos, Yatra itinerary, OTPs, customer support and promotional offers. Your phone number is masked - it is never shared directly with the astrologer. Calls are connected through our secure intermediary system.</p>
 <p>f) To improve our Platform, for research, analytics and to ensure quality control of astrologers and priests.</p>

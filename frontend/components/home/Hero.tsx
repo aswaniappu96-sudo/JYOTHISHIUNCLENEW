@@ -10,7 +10,7 @@ import { telHref } from "@/lib/html";
 import { mediaUrl } from "@/lib/api/client";
 import { astrologerPhoto } from "@/lib/catalogImages";
 import { HEADER_PULL, SHELL } from "@/lib/layout";
-import { allSiteServices } from "@/lib/siteServices";
+import { allSiteServices, serviceMenuText } from "@/lib/siteServices";
 import { PRODUCTS_PATH } from "@/lib/siteRoutes";
 import { useJuList } from "@/lib/useJuList";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -184,7 +184,7 @@ export function Hero({
   slides?: Array<{ url?: string | null; full?: string | null } | null>;
   astroSlides?: Array<{ url?: string | null; full?: string | null } | null>;
 }) {
-  const { t } = usePrefs();
+  const { t, locale } = usePrefs();
   const people = useJuList<Astrologer>("/astrologers", astrologers).filter((person) => person?.title || person?.slug);
   const astroPortraits = useMemo(() => bannerAstroPortraits(astroSlides, people), [astroSlides, people]);
   const wpServices = useJuList<AstrologyService>("/services", services);
@@ -399,8 +399,12 @@ export function Hero({
                 href={item.href}
                 className="flex w-[72vw] shrink-0 flex-col items-center justify-center border-r border-[#f3e6c8]/15 px-4 py-3.5 text-center sm:w-[40vw] lg:w-[33.333vw] hover:bg-white/5"
               >
-                <p className="font-serif text-xl font-bold text-[#e5c378] md:text-2xl">{item.short}</p>
-                <p className="text-[10px] font-semibold tracking-wide text-[#f3e6c8]/85">{item.hint}</p>
+                <p className="font-serif text-xl font-bold text-[#e5c378] md:text-2xl">
+                  {serviceMenuText(item, locale, t).title}
+                </p>
+                <p className="text-[10px] font-semibold tracking-wide text-[#f3e6c8]/85">
+                  {serviceMenuText(item, locale, t).hint}
+                </p>
               </Link>
             ))}
           </div>

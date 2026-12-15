@@ -29,10 +29,10 @@ const en: Panel = {
   genericQ: "What is {name}?",
   genericA: "A personal consultation with a MaharshiOm astrologer on this subject.",
   kundli: {
-    title: "Kundli",
-    question: "What is Kundli?",
+    title: "Horoscope",
+    question: "What is Horoscope?",
     answer:
-      "A kundli is the birth chart made from your date, time, and place of birth. It shows the planetary positions used to read dasha, dosha, and the direction of life.",
+      "A horoscope is the birth chart made from your date, time, and place of birth. It shows the planetary positions used to read dasha, dosha, and the direction of life.",
   },
   prashna: {
     title: "Prashna",
@@ -340,7 +340,7 @@ export type ServiceKind = "kundli" | "prashna" | "match" | "family" | "remedies"
 
 export function serviceKind(label: string): ServiceKind {
   const key = label.toLowerCase();
-  if (/kundli|kundali|jathak|birth/.test(key)) return "kundli";
+  if (/kundli|kundali|jathak|birth|^horoscope$|horoscope reading/.test(key) && !/match/.test(key)) return "kundli";
   if (/prashna|prasna/.test(key)) return "prashna";
   if (/match/.test(key)) return "match";
   if (/family/.test(key)) return "family";

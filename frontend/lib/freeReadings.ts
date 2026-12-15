@@ -23,7 +23,7 @@ export type FreeReading = {
 export type FreeReadingFacts = Record<string, string | number | undefined | null>;
 
 const GENERAL_NOTE =
-  "This is a general astrological interpretation from your birth-chart outline. It is not a full kundli, and it is not medical, legal, or financial advice. A MaharshiOm astrologer can read the complete chart on a call, chat, or video.";
+  "This is a general astrological interpretation from your birth-chart outline. It is not a full horoscope, and it is not medical, legal, or financial advice. A MaharshiOm astrologer can read the complete chart on a call, chat, or video.";
 
 const TAROT_NOTE =
   "This free tarot draw is a reflective prompt, not a prediction or a substitute for a personal reading. For a detailed session, call the MaharshiOm team.";
@@ -288,7 +288,7 @@ export function buildLocalReading(kind: FreeReadingKind, facts: FreeReadingFacts
     const life = asText(facts.lifePath) || "—";
     const nameNo = asText(facts.nameNumber) || "—";
     return {
-      overview: `${who}: life path ${life}, name number ${nameNo}. Numbers sketch a pattern of effort and expression — they do not replace a kundli.`,
+      overview: `${who}: life path ${life}, name number ${nameNo}. Numbers sketch a pattern of effort and expression — they do not replace a horoscope.`,
       personality: `Life path ${life} colours how you take decisions. Name number ${nameNo} is the outer voice people hear first.`,
       strengths: "Use the number as a reminder of style, not as a cage. Your birth moon still leads the inner weather.",
       career: "Choose work that matches your pace: some numbers build slowly, some start quickly. Confirm with a chart before a leap.",

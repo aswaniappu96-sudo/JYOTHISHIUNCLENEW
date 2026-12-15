@@ -1,53 +1,64 @@
+"use client";
+
 import Link from "next/link";
 import { PageHeading, SectionEyebrow } from "@/components/home/SectionHeading";
+import { usePrefs } from "@/components/prefs/PrefsProvider";
+import type { MsgKey } from "@/lib/i18n";
 import { SECTION_INNER } from "@/lib/layout";
 import { POOJAS_PATH, PRODUCTS_PATH } from "@/lib/siteRoutes";
 
-const LEAVES = [
+const LEAVES: {
+  href: string;
+  titleKey: MsgKey;
+  copyKey: MsgKey;
+  script: string;
+  image: string;
+  focus: string;
+}[] = [
   {
     href: "/astrologers",
-    title: "Astrologers",
+    titleKey: "path.astro",
+    copyKey: "path.astroCopy",
     script: "ज्योतिष",
-    copy: "Connect with expert astrologers for horoscope/Jathakam, prashna, and personal guidance.",
     image: "/images/astrologers/page-1.jpg",
     focus: "object-[center_20%]",
   },
   {
     href: PRODUCTS_PATH,
-    title: "Spiritual Products",
+    titleKey: "path.products",
+    copyKey: "path.productsCopy",
     script: "आध्यात्मिक",
-    copy: "Energized Yantras, Rudraksha, Elas and authentic pooja products.",
     image: "/images/hero/banner-products.jpg",
     focus: "object-[78%_center]",
   },
   {
     href: POOJAS_PATH,
-    title: "Poojas",
+    titleKey: "path.pooja",
+    copyKey: "path.poojaCopy",
     script: "पूजा",
-    copy: "Book an Authentic Pooja and Homam with a Priest (Offline and Online).",
     image: "/images/hero/banner-pooja.jpg",
     focus: "object-[82%_center]",
   },
   {
     href: "/religious-travel",
-    title: "Spiritually Guided Temple Yatras",
+    titleKey: "path.yatra",
+    copyKey: "path.yatraCopy",
     script: "यात्रा",
-    copy: "Join for unhurried Darshan, Satvik Food and Stay.",
     image: "/images/hero/banner-temple.jpg",
     focus: "object-[80%_center]",
   },
-] as const;
+];
 
 export function ServicesPathSection() {
+  const { t } = usePrefs();
+
   return (
     <section id="our-services" className="relative w-full overflow-hidden scroll-mt-36 py-12 sm:py-16 lg:py-20">
       <div className={SECTION_INNER}>
         <div className="max-w-[720px]">
-          <SectionEyebrow>Our services</SectionEyebrow>
-          <PageHeading className="mt-5" lead="MaharshiOm" accent="Your Family Astrologer" />
-          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#5c4a32]">
-            Four sacred paths begin here. Choose one to explore.
-          </p>
+          <SectionEyebrow>{t("path.kicker")}</SectionEyebrow>
+          <PageHeading className="mt-5" lead={t("path.lead")} accent={t("path.accent")} />
+          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#5c4a32]">{t("path.copy")}</p>
         </div>
 
         <div className="relative mt-10">
@@ -76,7 +87,7 @@ export function ServicesPathSection() {
                     className="col-start-2 row-start-1 text-[1.15rem] leading-tight text-[#3d2a1c] sm:self-end sm:text-[1.45rem]"
                     style={{ fontFamily: "var(--font-brand), Cinzel, serif" }}
                   >
-                    {leaf.title}{" "}
+                    {t(leaf.titleKey)}{" "}
                     <span
                       className="ml-1 align-middle text-sm font-medium text-[#a08b72]"
                       style={{ fontFamily: '"Noto Serif Devanagari", serif' }}
@@ -85,13 +96,13 @@ export function ServicesPathSection() {
                     </span>
                   </h3>
                   <p className="col-span-2 col-start-1 row-start-2 max-w-3xl text-[13px] leading-snug text-[#6f5e4e] sm:col-span-1 sm:col-start-2 sm:self-start sm:text-sm">
-                    {leaf.copy}
+                    {t(leaf.copyKey)}
                   </p>
                   <Link
                     href={leaf.href}
-                    className="col-span-2 col-start-1 row-start-3 inline-flex w-fit items-center justify-self-end gap-1.5 rounded-full bg-[#e4c48a] px-5 py-2.5 text-[11px] font-bold tracking-[0.14em] text-[#3d2a14] shadow-[inset_0_1px_0_rgba(255,248,230,0.7)] transition hover:bg-[#dcb56e] sm:col-span-1 sm:col-start-3 sm:row-span-2 sm:row-start-1 sm:justify-self-auto sm:self-center"
+                    className="col-span-2 col-start-1 row-start-3 inline-flex w-fit items-center justify-self-end gap-1.5 rounded-full bg-[#e4c48a] px-5 py-2.5 text-[11px] font-bold tracking-[0.14em] text-[#3d2a14] uppercase shadow-[inset_0_1px_0_rgba(255,248,230,0.7)] transition hover:bg-[#dcb56e] sm:col-span-1 sm:col-start-3 sm:row-span-2 sm:row-start-1 sm:justify-self-auto sm:self-center"
                   >
-                    EXPLORE
+                    {t("path.explore")}
                     <span aria-hidden>→</span>
                   </Link>
                 </article>
@@ -100,7 +111,7 @@ export function ServicesPathSection() {
           </ul>
         </div>
 
-        <p className="mt-6 text-xs text-[#a08b72] sm:mt-8">Choose a sacred leaf</p>
+        <p className="mt-6 text-xs text-[#a08b72] sm:mt-8">{t("path.leaf")}</p>
       </div>
     </section>
   );

@@ -53,7 +53,7 @@ export function ConsultationModal({
   const [videoPath, setVideoPath] = useState("");
   const [error, setError] = useState("");
   const serviceOptions = useMemo(() => {
-    const list = (prefill?.services || ["Kundli", "Prashna", "Matchmaking", "Family guidance", "Remedies"]).filter(
+    const list = (prefill?.services || ["Horoscope", "Prashna", "Matchmaking", "Family guidance", "Remedies"]).filter(
       (item) => item && isVideoConsultationService(item),
     );
     return list.some((item) => item.toLowerCase() === "other") ? list : [...list, "Other"];

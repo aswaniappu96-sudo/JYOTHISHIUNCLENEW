@@ -3,7 +3,7 @@
 import { BookConsultationButton } from "@/components/portal/BookConsultationButton";
 import { usePrefs } from "@/components/prefs/PrefsProvider";
 import { stripHtml, stripPublicPrices } from "@/lib/html";
-import { consultServicesFromWp, type SiteServiceLink } from "@/lib/siteServices";
+import { consultServicesFromWp, serviceMenuText, type SiteServiceLink } from "@/lib/siteServices";
 import type { AstrologyService } from "@/types/wordpress";
 
 export type ServiceTile = {
@@ -15,7 +15,7 @@ const ORDER = ["kundli", "prashna", "match", "family", "remed"];
 
 function kindOf(item: SiteServiceLink) {
   const key = `${item.id} ${item.label}`.toLowerCase();
-  if (/kundli|birth/.test(key)) return "kundli";
+  if (/kundli|kundali|birth|^horoscope$|horoscope reading/.test(key) && !/match/.test(key)) return "kundli";
   if (/prashna/.test(key)) return "prashna";
   if (/match/.test(key)) return "match";
   if (/family/.test(key)) return "family";
@@ -27,11 +27,8 @@ function cardDuration(item: SiteServiceLink) {
   return kindOf(item) === "kundli" ? 45 : 30;
 }
 
-function displayTitle(item: SiteServiceLink, kundliLabel: string) {
-  const kind = kindOf(item);
-  if (kind === "kundli") return kundliLabel;
-  if (kind === "family") return "Family Guidance";
-  return item.label;
+function displayTitle(item: SiteServiceLink, locale: Parameters<typeof serviceMenuText>[1], t: Parameters<typeof serviceMenuText>[2]) {
+  return serviceMenuText(item, locale, t).title;
 }
 
 function ServiceMark({ kind }: { kind: string }) {
@@ -103,7 +100,7 @@ export function AstrologyServiceTiles({
   whatsappNumber?: string;
   bookable?: boolean;
 }) {
-  const { t } = usePrefs();
+  const { t, locale } = usePrefs();
   const tiles = consultServicesFromWp(services)
     .slice()
     .sort((a, b) => {
@@ -129,7 +126,7 @@ export function AstrologyServiceTiles({
             ) : null}
             <ServiceMark kind={kind} />
             <h3 className="mt-4 font-serif text-[22px] font-medium leading-tight text-[#1A1106]">
-              {displayTitle(item, t("svcOffer.kundli"))}
+              {displayTitle(item, locale, t)}
             </h3>
             <p className="mt-2 min-h-[4.5rem] text-[13px] leading-[1.5] text-[#6E6256]">{item.detail}</p>
             <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">

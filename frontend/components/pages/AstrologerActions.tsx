@@ -99,7 +99,7 @@ export function AstrologerMatchCta({
           <SectionEyebrow className="mb-3 justify-center">{loc.cta_eyebrow}</SectionEyebrow>
         ) : null}
         <PageHeading
-          title={loc?.cta_title || "Unsure Which Astrologer is Aligned with Your Kundali?"}
+          title={loc?.cta_title || "Unsure Which Astrologer is Aligned with Your Horoscope?"}
           className="max-w-3xl"
         />
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-on-surface-variant">

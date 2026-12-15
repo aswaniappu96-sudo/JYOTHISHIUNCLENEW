@@ -9,6 +9,7 @@ import { CatalogFilterBar } from "@/components/pages/CatalogFilterBar";
 import { PoojaVendorsSection } from "@/components/pages/PoojaVendorsSection";
 import { BookConsultationButton } from "@/components/portal/BookConsultationButton";
 import { PageHeading } from "@/components/home/SectionHeading";
+import { usePrefs } from "@/components/prefs/PrefsProvider";
 import { Eyebrow } from "@/components/pages/PageHero";
 import {
   matchesQuery,
@@ -45,6 +46,7 @@ export function ServicesView({
   initialTab?: "poojas" | "products";
 }) {
   const router = useRouter();
+  const { locale, t } = usePrefs();
   const searchParams = useSearchParams();
   const tab = servicesTab(searchParams.get("tab") ?? initialTab);
   const loc = useLocalizedPage(page);
@@ -169,7 +171,7 @@ export function ServicesView({
       </section>
 
       {tab === "poojas" ? (
-        <section ref={cardsRef} className="scroll-mt-24 px-4 pb-16 md:px-12">
+        <section ref={cardsRef} className="scroll-mt-36 px-4 pb-16 md:px-12">
           <div className="mx-auto max-w-7xl">
             <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div>
@@ -179,10 +181,17 @@ export function ServicesView({
                   </span>
                   <span className="h-px w-12 bg-primary/40" />
                 </div>
-                <PageHeading title="Personalized Homams & Temple Rituals" />
+                <PageHeading
+                  title={
+                    locale === "ta"
+                      ? `${t("pooja.lead")} ${t("pooja.accent")}`.trim()
+                      : "Personalized Homams & Temple Rituals"
+                  }
+                />
                 <p className="mt-1 max-w-2xl text-sm text-on-surface-variant">
-                  Connect directly with experienced Vedic priests to perform homams and poojas for your family — choose
-                  an offline home visit or live online participation from anywhere in the world.
+                  {locale === "ta"
+                    ? t("pooja.copy")
+                    : "Connect directly with experienced Vedic priests to perform homams and poojas for your family — choose an offline home visit or live online participation from anywhere in the world."}
                 </p>
               </div>
             </div>
@@ -216,7 +225,7 @@ export function ServicesView({
           </div>
         </section>
       ) : (
-        <section ref={cardsRef} className="scroll-mt-24 px-4 pb-16 md:px-12">
+        <section ref={cardsRef} className="scroll-mt-36 px-4 pb-16 md:px-12">
           <div className="mx-auto max-w-7xl">
             <div className="mb-8">
               <div className="mb-1 flex items-center gap-2">
@@ -225,9 +234,15 @@ export function ServicesView({
                 </span>
                 <span className="h-px w-12 bg-primary/40" />
               </div>
-              <PageHeading title="Vedic Remedies & Spiritual Products" />
+              <PageHeading
+                title={
+                  locale === "ta" ? `${t("store.lead")} ${t("store.accent")}`.trim() : "Vedic Remedies & Spiritual Products"
+                }
+              />
               <p className="mt-1 max-w-2xl text-sm text-on-surface-variant">
-                Pure, mantra-energised spiritual products crafted for daily sadhana and family well-being.
+                {locale === "ta"
+                  ? t("store.copy")
+                  : "Pure, mantra-energised spiritual products crafted for daily sadhana and family well-being."}
               </p>
             </div>
             <div className="mb-8">

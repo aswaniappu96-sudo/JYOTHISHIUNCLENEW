@@ -735,15 +735,15 @@ class JU_ACF_Fields {
 			$about_fields[] = array(
 				'key'       => 'field_about_tab_banner',
 				'label'     => '1 · Guru-Shishya Parampara (banner)',
-				'name'      => '',
-				'type'      => 'tab',
-				'placement' => 'top',
-			);
+			'name'      => '',
+			'type'      => 'tab',
+			'placement' => 'top',
+		);
 			$about_fields[] = array(
 				'key'     => 'field_about_banner_help',
 				'label'   => 'Banner',
-				'name'    => '',
-				'type'    => 'message',
+			'name'    => '',
+			'type'    => 'message',
 				'message' => '<p><strong>Title</strong> — use the main WordPress title above this box (example: The Unbroken Lineage of Stellar Seers).</p><p>This tab is the top banner: eyebrow, intro, and the four lineage cards under the tree graphic.</p>',
 			);
 			$about_fields[] = self::field( 'field_about_eyebrow', 'eyebrow', 'Eyebrow', 'text', 'Short gold label above the title. Example: Guru-Shishya Parampara · Vedic Lineage' );
@@ -803,7 +803,7 @@ class JU_ACF_Fields {
 			$about_fields[] = self::field( 'field_about_image_2_title', 'image_2_title', 'Photo 2 title', 'text' );
 			$about_fields[] = self::field( 'field_about_image_2_copy', 'image_2_copy', 'Photo 2 text', 'textarea' );
 
-			$translated = array(
+		$translated = array(
 				array( 'name' => 'title', 'label' => 'Banner title', 'type' => 'text' ),
 				array( 'name' => 'eyebrow', 'label' => 'Banner eyebrow', 'type' => 'text' ),
 				array( 'name' => 'hero_copy', 'label' => 'Banner intro', 'type' => 'textarea' ),
@@ -819,8 +819,8 @@ class JU_ACF_Fields {
 				array( 'name' => 'about_lead', 'label' => 'About Us heading (first part)', 'type' => 'text' ),
 				array( 'name' => 'about_accent', 'label' => 'About Us heading (gold part)', 'type' => 'text' ),
 				array( 'name' => 'about_body', 'label' => 'About Us text', 'type' => 'wysiwyg' ),
-				array( 'name' => 'portrait_name', 'label' => 'Portrait name', 'type' => 'text' ),
-				array( 'name' => 'portrait_caption', 'label' => 'Portrait caption', 'type' => 'text' ),
+			array( 'name' => 'portrait_name', 'label' => 'Portrait name', 'type' => 'text' ),
+			array( 'name' => 'portrait_caption', 'label' => 'Portrait caption', 'type' => 'text' ),
 				array( 'name' => 'tantric_eyebrow', 'label' => 'Tantric eyebrow', 'type' => 'text' ),
 				array( 'name' => 'tantric_lead', 'label' => 'Tantric heading (first part)', 'type' => 'text' ),
 				array( 'name' => 'tantric_accent', 'label' => 'Tantric heading (gold part)', 'type' => 'text' ),
@@ -926,8 +926,8 @@ class JU_ACF_Fields {
 					array( 'name' => 'photo1_title', 'label' => 'Photo 1 title', 'type' => 'text' ),
 					array( 'name' => 'photo1_copy', 'label' => 'Photo 1 text', 'type' => 'textarea' ),
 					array( 'name' => 'photo2_badge', 'label' => 'Photo 2 badge', 'type' => 'text' ),
-					array( 'name' => 'image_1_title', 'label' => 'Photo 2 title', 'type' => 'text' ),
-					array( 'name' => 'image_1_copy', 'label' => 'Photo 2 text', 'type' => 'textarea' ),
+			array( 'name' => 'image_1_title', 'label' => 'Photo 2 title', 'type' => 'text' ),
+			array( 'name' => 'image_1_copy', 'label' => 'Photo 2 text', 'type' => 'textarea' ),
 					array( 'name' => 'content', 'label' => 'Extra page body', 'type' => 'wysiwyg' ),
 				)
 			);
@@ -1032,7 +1032,7 @@ class JU_ACF_Fields {
 					self::field( 'field_travel_unique_4_copy', 'unique_4_copy', 'Card 4 text', 'textarea' ),
 					self::field( 'field_travel_unique_4_note', 'unique_4_note', 'Card 4 footer label', 'text' ),
 				),
-				self::section_tab( 'field_travel_tab_cta', '4 · Kundali pilgrimage CTA' ),
+				self::section_tab( 'field_travel_tab_cta', '4 · Horoscope pilgrimage CTA' ),
 				array(
 					self::field( 'field_travel_cta_eyebrow', 'cta_eyebrow', 'CTA eyebrow', 'text' ),
 					self::field( 'field_travel_cta_title', 'cta_title', 'CTA heading', 'text' ),
@@ -1189,7 +1189,7 @@ class JU_ACF_Fields {
 				self::section_tab( 'field_astro_page_tab_match', '5 · Astrologer match CTA' ),
 				array(
 					self::field( 'field_astro_match_eyebrow', 'cta_eyebrow', 'CTA eyebrow (optional)', 'text' ),
-					self::field( 'field_astro_match_title', 'cta_title', 'CTA heading', 'text', 'Example: Unsure Which Astrologer is Aligned with Your Kundali?' ),
+					self::field( 'field_astro_match_title', 'cta_title', 'CTA heading', 'text', 'Example: Unsure Which Astrologer is Aligned with Your Horoscope?' ),
 					self::field( 'field_astro_match_copy', 'cta_copy', 'CTA text', 'textarea' ),
 					self::field( 'field_astro_match_button', 'cta_button', 'Primary button text', 'text', 'Example: Speak with Astrological Concierge (Free Guidance)' ),
 					self::field( 'field_astro_match_button_2', 'cta_button_2', 'Secondary button text', 'text', 'Example: Book Direct 1-on-1 Consultation' ),

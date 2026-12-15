@@ -60,6 +60,14 @@ const labels = {
   book: "Booking",
   legal: "Legal pages",
   tool: "Tools",
+  daily: "Free tools",
+  join: "Join network",
+  store: "Store",
+  yatra: "Yatra section",
+  review: "Reviews",
+  articles: "Articles",
+  menu: "Service menu",
+  path: "Four paths",
   other: "Other",
 };
 

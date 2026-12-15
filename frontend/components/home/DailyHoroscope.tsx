@@ -574,7 +574,7 @@ export function DailyHoroscope({ phone, whatsapp }: { phone?: string; whatsapp?:
               empty={t("daily.outline")}
               phone={contact.phone}
               whatsapp={contact.whatsapp}
-              purpose={`Free Kundli reading follow-up${kundli.name ? ` for ${kundli.name}` : ""}.`}
+              purpose={`Free Horoscope reading follow-up${kundli.name ? ` for ${kundli.name}` : ""}.`}
             />
           </div>
         ) : null}
@@ -638,7 +638,7 @@ export function DailyHoroscope({ phone, whatsapp }: { phone?: string; whatsapp?:
               empty={t("daily.outline")}
               phone={contact.phone}
               whatsapp={contact.whatsapp}
-              purpose="Kundli matching follow-up."
+              purpose="Horoscope matching follow-up."
             />
           </div>
         ) : null}

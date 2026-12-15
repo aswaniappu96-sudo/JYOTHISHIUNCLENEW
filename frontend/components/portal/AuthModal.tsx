@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { BrandText } from "@/components/brand/BrandText";
+import { usePrefs } from "@/components/prefs/PrefsProvider";
 import { Field, ModalShell, fieldClass, ghostBtn, goldBtn } from "@/components/portal/ModalShell";
 import { loginCustomer, registerCustomer } from "@/lib/api/submit";
 import { SERVICE_INTEREST_OPTIONS, type CustomerUser } from "@/types/forms";
@@ -23,6 +23,7 @@ export function AuthModal({
   consultationOffer?: boolean;
 }) {
   const { refresh } = useAuth();
+  const { t } = usePrefs();
   const [mode, setMode] = useState<"login" | "register">(tab);
   const [role, setRole] = useState<"user" | "astrologer">(accountType);
   const [busy, setBusy] = useState(false);
@@ -80,8 +81,8 @@ export function AuthModal({
 
   return (
     <ModalShell
-      eyebrow={firstVisit ? "Welcome" : mode === "login" ? "Returning seeker" : astrologer ? "Astrologer registration" : "New seeker"}
-      title={firstVisit && mode === "login" ? "Login to use" : mode === "login" ? "Login" : astrologer ? "Join as an Astrologer" : "Create account"}
+      eyebrow={firstVisit ? t("auth.welcome") : mode === "login" ? "Returning seeker" : astrologer ? "Astrologer registration" : "New seeker"}
+      title={firstVisit && mode === "login" ? t("auth.loginUse") : mode === "login" ? t("auth.login") : astrologer ? "Join as an Astrologer" : "Create account"}
       onClose={onClose}
       align="center"
       lead={
@@ -92,7 +93,7 @@ export function AuthModal({
             </p>
           ) : firstVisit ? (
             <p className="mb-4 text-sm leading-relaxed text-on-surface-variant">
-              Login to use <BrandText>MaharshiOm</BrandText>, or continue without login. Next you can pick a service, or close that screen.
+              {t("auth.welcomeBody")}
             </p>
           ) : null}
           <div className="grid grid-cols-2 gap-2 rounded-xl bg-surface-lowest/70 p-1">
@@ -101,14 +102,14 @@ export function AuthModal({
               onClick={() => setMode("login")}
               className={`rounded-lg py-2 text-sm ${mode === "login" ? "bg-primary-container text-on-primary" : "text-on-surface-variant"}`}
             >
-              Login
+              {t("auth.login")}
             </button>
             <button
               type="button"
               onClick={() => setMode("register")}
               className={`rounded-lg py-2 text-sm ${mode === "register" ? "bg-primary-container text-on-primary" : "text-on-surface-variant"}`}
             >
-              Register
+              {t("auth.register")}
             </button>
           </div>
         </>
@@ -116,15 +117,15 @@ export function AuthModal({
     >
       {mode === "login" ? (
         <form onSubmit={onLogin} className="grid gap-3">
-          <Field label="Email">
+          <Field label={t("auth.email")}>
             <input required type="email" name="email" className={fieldClass} />
           </Field>
-          <Field label="Password">
+          <Field label={t("auth.password")}>
             <input required type="password" name="password" className={fieldClass} />
           </Field>
           {error ? <p className="text-sm text-lotus">{error}</p> : null}
           <button disabled={busy} className={goldBtn}>
-            {busy ? "Signing in…" : firstVisit ? "Login to use" : "Login"}
+            {busy ? "Signing in…" : firstVisit ? t("auth.loginUse") : t("auth.login")}
           </button>
           {consultationOffer ? (
             <button type="button" onClick={onClose} className={ghostBtn}>
@@ -132,7 +133,7 @@ export function AuthModal({
             </button>
           ) : firstVisit ? (
             <button type="button" onClick={onClose} className={ghostBtn}>
-              Continue without login
+              {t("auth.continue")}
             </button>
           ) : null}
         </form>
@@ -170,7 +171,7 @@ export function AuthModal({
                 <input required name="languages" placeholder="English, Hindi" className={fieldClass} />
               </Field>
               <Field label="Specialties">
-                <input required name="specialties" placeholder="Kundli, Prashna, Matchmaking" className={fieldClass} />
+                <input required name="specialties" placeholder="Horoscope, Prashna, Matchmaking" className={fieldClass} />
               </Field>
             </>
           ) : (
@@ -184,7 +185,7 @@ export function AuthModal({
               </select>
             </Field>
           )}
-          <Field label="Email">
+          <Field label={t("auth.email")}>
             <input required type="email" name="email" autoComplete="email" className={fieldClass} />
           </Field>
           <Field label="Password (min. 8 characters)">
@@ -203,7 +204,7 @@ export function AuthModal({
             </button>
           ) : firstVisit ? (
             <button type="button" onClick={onClose} className={ghostBtn}>
-              Continue without login
+              {t("auth.continue")}
             </button>
           ) : null}
         </form>

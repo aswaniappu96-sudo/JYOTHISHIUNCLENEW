@@ -483,9 +483,11 @@ export function AboutTeaser({
   excerpt?: string;
   image?: WPImage;
 }) {
-  const { t, copy } = usePrefs();
+  const { t, copy, locale } = usePrefs();
   const fromCms = stripPublicPrices(stripHtml(copy("about_excerpt", excerpt || ""))).trim();
-  const lead = fromCms || FALLBACK;
+  const englishExcerpt = stripPublicPrices(stripHtml(excerpt || "")).trim();
+  const lead =
+    locale === "ta" && fromCms === englishExcerpt ? "" : fromCms || FALLBACK;
   const photo = imageSrc(image);
 
   const chips = [
@@ -540,7 +542,11 @@ export function AboutTeaser({
             <PageHeading lead={t("about.lead")} accent={t("about.accent")} rest={t("about.rest")} />
 
             <div className="mt-8 space-y-5 text-[15.5px] leading-[1.85] text-[#6E6256]">
-              <p><BrandText>{lead}</BrandText></p>
+              {lead ? (
+                <p>
+                  <BrandText>{lead}</BrandText>
+                </p>
+              ) : null}
               <p className="text-[15px]">{t("about.body")}</p>
             </div>
 

@@ -11,7 +11,7 @@ import { ScrollSutra } from "@/components/layout/ScrollSutra";
 import { usePortal } from "@/components/portal/PortalProvider";
 import { POOJAS_PATH, PRODUCTS_PATH, isPoojasNav, isProductsNav } from "@/lib/siteRoutes";
 import { usePrefs } from "@/components/prefs/PrefsProvider";
-import { allSiteServices, type SiteServiceLink } from "@/lib/siteServices";
+import { allSiteServices, serviceMenuText, type SiteServiceLink } from "@/lib/siteServices";
 import { useJuList } from "@/lib/useJuList";
 import type { AstrologyService } from "@/types/wordpress";
 
@@ -120,8 +120,11 @@ function ServiceMega({
   open: boolean;
   onClose: () => void;
 }) {
+  const { t, locale } = usePrefs();
   const consult = items.filter((item) => item.group === "consult");
   const offer = items.filter((item) => item.group === "offer");
+  const menuLabel = (item: SiteServiceLink) => serviceMenuText(item, locale, t).title;
+  const menuHint = (item: SiteServiceLink) => serviceMenuText(item, locale, t).hint;
 
   return (
     <div
@@ -131,7 +134,7 @@ function ServiceMega({
     >
       <div className="relative z-[90] grid gap-4 rounded-xl bg-surface-lowest p-4 shadow-[0_12px_32px_rgba(90,60,20,0.12)] ring-1 ring-outline-variant/80 sm:grid-cols-2">
         <div>
-          <p className="mb-2 px-2 text-[10px] font-bold uppercase tracking-[0.18em] text-primary">Consultation</p>
+          <p className="mb-2 px-2 text-[10px] font-bold uppercase tracking-[0.18em] text-primary">{t("menu.consult")}</p>
           {consult.map((item) => (
             <Link
               key={item.id}
@@ -142,13 +145,13 @@ function ServiceMega({
               }}
               className="block rounded-lg px-3 py-2 hover:bg-surface-low"
             >
-              <span className="block text-[13px] font-semibold text-primary">{item.label}</span>
-              <span className="block text-[11px] text-primary/70">{item.hint}</span>
+              <span className="block text-[13px] font-semibold text-primary">{menuLabel(item)}</span>
+              <span className="block text-[11px] text-primary/70">{menuHint(item)}</span>
             </Link>
           ))}
         </div>
         <div>
-          <p className="mb-2 px-2 text-[10px] font-bold uppercase tracking-[0.18em] text-primary">Also available</p>
+          <p className="mb-2 px-2 text-[10px] font-bold uppercase tracking-[0.18em] text-primary">{t("menu.also")}</p>
           {offer.map((item) => (
             <Link
               key={item.id}
@@ -156,8 +159,8 @@ function ServiceMega({
               onClick={onClose}
               className="block rounded-lg px-3 py-2 hover:bg-surface-low"
             >
-              <span className="block text-[13px] font-semibold text-primary">{item.label}</span>
-              <span className="block text-[11px] text-primary/70">{item.hint}</span>
+              <span className="block text-[13px] font-semibold text-primary">{menuLabel(item)}</span>
+              <span className="block text-[11px] text-primary/70">{menuHint(item)}</span>
             </Link>
           ))}
         </div>
@@ -192,7 +195,7 @@ export function Header({
   const moreActive = moreNav.some((item) => pathname === item.href || pathname.startsWith(`${item.href}/`));
   const wpServices = useJuList<AstrologyService>("/services", services);
   const catalog = useMemo(() => allSiteServices(wpServices), [wpServices]);
-  const { t } = usePrefs();
+  const { t, locale } = usePrefs();
   const isHome = pathname === "/";
   const [overHero, setOverHero] = useState(isHome);
 
@@ -238,7 +241,7 @@ export function Header({
       }`}
     >
       <div className="flex h-12 items-center justify-between gap-3 bg-[#1A1106] px-4 md:px-8 lg:px-10">
-        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#e5c378] sm:text-[11px]">Follow</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#e5c378] sm:text-[11px]">{t("nav.follow")}</p>
         <SocialLinks instagram={instagram} facebook={facebook} youtube={youtube} variant="gold" />
       </div>
       <div className="relative flex h-16 w-full items-center justify-between px-4 md:h-20 md:px-8 lg:px-10">
@@ -315,7 +318,7 @@ export function Header({
         </nav>
 
         <div className="relative z-10 flex items-center gap-3">
-          <BookConsultationButton className={ctaClass} />
+          <BookConsultationButton className={ctaClass}>{t("astro.book")}</BookConsultationButton>
           {user ? (
             <div className="relative">
               <button
@@ -386,7 +389,7 @@ export function Header({
       {open ? (
         <nav className="max-h-[70vh] overflow-y-auto border-t border-outline-variant/60 bg-surface-lowest px-5 py-4 xl:hidden" aria-label="Mobile">
           <div className="mb-4 flex items-center justify-between rounded-2xl bg-[#1A1106] px-3 py-2.5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#e5c378]">Follow</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#e5c378]">{t("nav.follow")}</p>
             <SocialLinks instagram={instagram} facebook={facebook} youtube={youtube} variant="gold" />
           </div>
           <div className="flex flex-col gap-3 text-sm font-medium tracking-wide text-primary">
@@ -419,11 +422,11 @@ export function Header({
                             }}
                             className="text-[12px] font-medium text-[#8A6A3A]"
                           >
-                            {service.label}
+                            {serviceMenuText(service, locale, t).title}
                           </Link>
                         ))}
                       {catalog.some((service) => service.group === "offer") ? (
-                        <p className="pt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#B08A1A]">Also available</p>
+                        <p className="pt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#B08A1A]">{t("menu.also")}</p>
                       ) : null}
                       {catalog
                         .filter((service) => service.group === "offer")
@@ -438,7 +441,7 @@ export function Header({
                             }}
                             className="text-[12px] font-medium text-[#9A6F3A]"
                           >
-                            {service.label}
+                            {serviceMenuText(service, locale, t).title}
                           </Link>
                         ))}
                     </div>
@@ -462,7 +465,9 @@ export function Header({
                 {t(item.key)}
               </Link>
             ))}
-            <BookConsultationButton className="rounded-full bg-[#c4a227] px-4 py-2 text-sm font-semibold text-white" />
+            <BookConsultationButton className="rounded-full bg-[#c4a227] px-4 py-2 text-sm font-semibold text-white">
+              {t("astro.book")}
+            </BookConsultationButton>
             {user ? (
               <>
                 <Link href="/account" onClick={() => setOpen(false)}>

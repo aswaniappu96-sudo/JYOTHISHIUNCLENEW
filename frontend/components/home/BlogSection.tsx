@@ -14,7 +14,7 @@ import type { Article } from "@/types/wordpress";
 
 const INNER = "relative mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-[56px]";
 
-const TOPICS = ["All", "Dosha", "Remedies", "Temples", "Kundli", "Prashna"] as const;
+const TOPICS = ["All", "Dosha", "Remedies", "Temples", "Horoscope", "Prashna"] as const;
 type Topic = (typeof TOPICS)[number];
 
 const FALLBACKS = [
@@ -33,7 +33,7 @@ function articleTopic(article: Article): Exclude<Topic, "All"> | "Guidance" {
   if (/dosha|sade.?sati|mangal|shani|nadi/.test(hay)) return "Dosha";
   if (/remed|parihara|mantra|gemstone/.test(hay)) return "Remedies";
   if (/temple|guruvayur|darshan|archana|sanctum/.test(hay)) return "Temples";
-  if (/kundli|jathak|match|guna milan/.test(hay)) return "Kundli";
+  if (/kundli|kundali|jathak|horoscope|match|guna milan/.test(hay)) return "Horoscope";
   if (/prashna|prasnam|horary/.test(hay)) return "Prashna";
   const cat = (article.categories?.[0] || "").trim();
   if (TOPICS.includes(cat as Topic) && cat !== "All") return cat as Exclude<Topic, "All">;
@@ -54,7 +54,7 @@ function readMins(article: Article) {
 
 function categoryLabel(topic: string) {
   if (topic === "Dosha") return "DOSHA & REMEDIES";
-  if (topic === "Kundli") return "KUNDLI MATCHING";
+  if (topic === "Horoscope") return "HOROSCOPE MATCHING";
   if (topic === "Temples") return "TEMPLE STORIES";
   if (topic === "Prashna") return "PRASHNA GUIDE";
   if (topic === "Remedies") return "DAILY REMEDIES";

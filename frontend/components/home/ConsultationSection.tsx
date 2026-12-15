@@ -13,7 +13,7 @@ import { usePrefs } from "@/components/prefs/PrefsProvider";
 import { ALSO_SERVICES, isVideoConsultationService, panelChrome, serviceCopy } from "@/lib/consultPanelCopy";
 import { CONSULTATION_ONLY_LABEL } from "@/lib/consultation";
 import { telHref } from "@/lib/html";
-import { consultPanelAnchor, consultServicesFromWp } from "@/lib/siteServices";
+import { consultPanelAnchor, consultServicesFromWp, serviceMenuText, type SiteServiceLink } from "@/lib/siteServices";
 import { POOJAS_PATH, PRODUCTS_PATH } from "@/lib/siteRoutes";
 import { useJuList } from "@/lib/useJuList";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -110,10 +110,11 @@ export function ConsultationSection({
     () => consultServicesFromWp(wpServices).filter((item) => isVideoConsultationService(item.label)),
     [wpServices],
   );
+  const visible = (item: SiteServiceLink) => serviceMenuText(item, locale, t);
   const serviceNames = useMemo(() => {
-    const labels = consult.map((item) => item.label);
+    const labels = consult.map((item) => serviceMenuText(item, locale, t).title);
     return labels.some((label) => label.toLowerCase() === "other") ? labels : [...labels, "Other"];
-  }, [consult]);
+  }, [consult, locale, t]);
   const [openId, setOpenId] = useState<string | null>(null);
   const [bookPurpose, setBookPurpose] = useState("");
   const [day, setDay] = useState<SelectedConsultationDay | null>(null);
@@ -181,7 +182,7 @@ export function ConsultationSection({
       const hint = String((event as CustomEvent<string>).detail || "").toLowerCase();
       const hit = consult.find((item) => {
         const blob = `${item.id} ${item.label}`.toLowerCase();
-        if (hint === "kundli") return /kundli|birth|jathak/.test(blob);
+        if (hint === "kundli") return /kundli|kundali|birth|jathak|horoscope/.test(blob);
         if (hint === "marriage") return /match/.test(blob);
         if (hint === "prashna") return /prashna/.test(blob);
         if (hint === "remedies") return /remed/.test(blob);
@@ -254,18 +255,19 @@ export function ConsultationSection({
             <div className="mt-4 flex-1 space-y-2">
               {consult.map((item) => {
                 const copy = serviceCopy(item.label, item.detail, locale);
+                const name = visible(item).title;
                 return (
                   <ServiceAccordion
                     key={item.id}
                     id={consultPanelAnchor(item.label)}
-                    title={copy.title}
+                    title={name}
                     question={copy.question}
                     answer={copy.answer}
                     open={openId === item.id}
                     onToggle={() => setOpenId(openId === item.id ? null : item.id)}
                     callHref={callHref}
                     chatHref={whatsappUrl(chatNumber, `Namaste. I would like a ${item.label} consultation at MaharshiOm.`)}
-                    onVideo={() => startVideo(item.label)}
+                    onVideo={() => startVideo(name)}
                     callLabel={chrome.call}
                     chatLabel={chrome.chat}
                     videoLabel={chrome.video}

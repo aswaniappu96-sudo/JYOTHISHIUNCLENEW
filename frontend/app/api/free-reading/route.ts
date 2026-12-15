@@ -49,7 +49,7 @@ async function askGemini(kind: FreeReadingKind, facts: FreeReadingFacts, locale:
     `Return JSON only with keys: ${schemaFor(kind)}. Each value 2-4 short sentences.`,
     kind === "tarot"
       ? "This is a three-card spread. Keep card1 as Past, card2 as Present, card3 as Future. If a partner name is given, speak to both people. Address breakup, contact, or another-relation notes if the user wrote them. End with a gentle invitation to call the MaharshiOm team for a detailed reading."
-      : "Use the birth-chart facts (moon sign, nakshatra, tithi, names, place). This is an outline, not a full kundli.",
+      : "Use the birth-chart facts (moon sign, nakshatra, tithi, names, place). This is an outline, not a full horoscope.",
     `Kind: ${kind}`,
     `Facts: ${JSON.stringify(facts)}`,
   ].join("\n");

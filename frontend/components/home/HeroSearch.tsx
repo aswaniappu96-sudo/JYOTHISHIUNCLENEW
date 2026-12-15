@@ -12,7 +12,7 @@ const POPULAR = [
   { key: "hero.popCareer", href: "/#pop-career", terms: ["career"] },
   { key: "hero.popBusiness", href: "/#pop-business", terms: ["business"] },
   { key: "hero.popFinance", href: "/#pop-business", terms: ["finance", "money"] },
-  { key: "hero.popKundli", href: "/#pop-kundli", terms: ["kundli", "kundali", "birth", "chart"] },
+  { key: "hero.popKundli", href: "/#pop-kundli", terms: ["kundli", "kundali", "horoscope", "birth", "chart"] },
   { key: "hero.popVastu", href: "/#pop-vastu", terms: ["vastu"] },
 ] as const;
 

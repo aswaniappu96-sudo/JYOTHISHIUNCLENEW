@@ -1,7 +1,8 @@
 import { ASTROLOGER_SERVICES } from "@/lib/astrologer-services";
 import { stripHtml, stripPublicPrices } from "@/lib/html";
+import { serviceTextKeys, type Locale, type MsgKey } from "@/lib/i18n";
 import { POOJAS_PATH, PRODUCTS_PATH } from "@/lib/siteRoutes";
-import type { AstrologyService } from "@/types/wordpress";
+import type { AstrologyService, ContentI18n } from "@/types/wordpress";
 
 export type SiteServiceLink = {
   id: string;
@@ -12,7 +13,30 @@ export type SiteServiceLink = {
   href: string;
   group: "consult" | "offer";
   durationMinutes?: number;
+  i18n?: ContentI18n;
 };
+
+/** Dropdown and booking labels. A filled language box wins. Otherwise the built-in translation is used. */
+export function serviceMenuText(
+  item: SiteServiceLink,
+  locale: Locale,
+  t: (key: MsgKey) => string,
+): { title: string; hint: string } {
+  const keys = serviceTextKeys(item.label);
+  if (locale !== "en") {
+    const pack = item.i18n?.[locale];
+    const title = pack?.title?.trim();
+    const hint = pack?.short_description?.trim();
+    if (title || hint) {
+      return {
+        title: title || (keys ? t(keys.menu) : item.label),
+        hint: hint || (keys ? t(keys.hint) : item.hint),
+      };
+    }
+  }
+  if (keys) return { title: t(keys.menu), hint: t(keys.hint) };
+  return { title: item.label, hint: item.hint };
+}
 
 export const OFFERING_SERVICES: SiteServiceLink[] = [
   {
@@ -194,6 +218,7 @@ export function consultServicesFromWp(services: AstrologyService[]): SiteService
         href: consultPanelHref(label),
         group: "consult" as const,
         durationMinutes: consultDuration(label, service.duration_minutes || undefined),
+        i18n: service.i18n,
       };
     })
     .filter((item) => item.label && !/^consultation$/i.test(item.label));

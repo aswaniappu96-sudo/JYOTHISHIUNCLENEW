@@ -181,7 +181,7 @@ export function ContactView({
               <h3 className="font-serif text-[22px] text-secondary">{loc?.image_1_title || "Planetary Gemstones & Malas"}</h3>
               <p className="text-sm text-on-surface-variant">
                 {loc?.image_1_copy ||
-                  "Certified natural stones attuned according to planetary transits and natal Kundali Dasha periods."}
+                  "Certified natural stones attuned according to planetary transits and natal Horoscope Dasha periods."}
               </p>
             </div>
           </div>

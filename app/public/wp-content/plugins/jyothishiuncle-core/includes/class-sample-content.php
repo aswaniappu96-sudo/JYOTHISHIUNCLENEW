@@ -281,7 +281,7 @@ class JU_Sample_Content {
 				'title'    => 'Jathakam',
 				'slug'     => 'jathakam',
 				'short'    => 'Horoscope analysis',
-				'full'     => '<p>Janma kundali reading covering dasa, strengths, and practical guidance. Share birth date, time, and place. The consultation is online.</p>',
+				'full'     => '<p>Janma horoscope reading covering dasa, strengths, and practical guidance. Share birth date, time, and place. The consultation is online.</p>',
 				'wa'       => 'Hello, I would like to book a Jathakam (horoscope analysis) consultation.',
 				'duration' => 45,
 				'order'    => 1,

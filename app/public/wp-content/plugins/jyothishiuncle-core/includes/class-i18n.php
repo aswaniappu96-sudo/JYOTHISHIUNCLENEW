@@ -419,6 +419,172 @@ class JU_I18n {
 		update_option( 'ju_kundli_to_horoscope_v2', '1', false );
 	}
 
+	/**
+	 * Replace saved Tamil that still matches the previous built-in copy.
+	 * A Language-content edit that already differs is left alone.
+	 */
+	public static function migrate_tamil_pdf() {
+		if ( get_option( 'ju_tamil_pdf_v1' ) ) {
+			return;
+		}
+
+		$path = JU_CORE_DIR . 'includes/ta-replaced.json';
+		if ( ! is_readable( $path ) ) {
+			return;
+		}
+
+		$previous = json_decode( (string) file_get_contents( $path ), true );
+		$catalog  = self::catalog();
+		$next_ta  = isset( $catalog['messages']['ta'] ) && is_array( $catalog['messages']['ta'] ) ? $catalog['messages']['ta'] : array();
+		if ( ! is_array( $previous ) || ! $next_ta ) {
+			return;
+		}
+
+		$all = self::get_all();
+		if ( ! isset( $all['ta'] ) || ! is_array( $all['ta'] ) ) {
+			$all['ta'] = array();
+		}
+
+		foreach ( $previous as $key => $old ) {
+			if ( ! is_string( $key ) || ! isset( $next_ta[ $key ] ) ) {
+				continue;
+			}
+			$current = isset( $all['ta'][ $key ] ) ? (string) $all['ta'][ $key ] : '';
+			if ( '' === trim( $current ) || $current === (string) $old ) {
+				$all['ta'][ $key ] = (string) $next_ta[ $key ];
+			}
+		}
+
+		update_option( self::OPTION_KEY, $all, false );
+		update_option( 'ju_tamil_pdf_v1', '1', false );
+	}
+
+	/**
+	 * Store the services-menu English labels on each service, plus Hindi, Tamil,
+	 * Malayalam, Kannada, and Telugu in the language boxes.
+	 */
+	public static function migrate_service_menu_copy() {
+		if ( get_option( 'ju_service_menu_copy_v1' ) ) {
+			return;
+		}
+
+		$posts = get_posts(
+			array(
+				'post_type'      => 'astrology_service',
+				'post_status'    => array( 'publish', 'draft', 'private' ),
+				'posts_per_page' => 100,
+				'no_found_rows'  => true,
+			)
+		);
+		$rows = self::service_menu_rows();
+		foreach ( $posts as $post ) {
+			$kind = self::service_menu_kind( $post->post_title );
+			if ( ! $kind || empty( $rows[ $kind ] ) ) {
+				continue;
+			}
+			$row = $rows[ $kind ];
+			wp_update_post(
+				array(
+					'ID'           => $post->ID,
+					'post_title'   => $row['en']['title'],
+					'post_excerpt' => $row['en']['hint'],
+				)
+			);
+			self::write_service_field( $post->ID, 'short_description', $row['en']['hint'] );
+			foreach ( array( 'hi', 'ta', 'ml', 'kn', 'te' ) as $locale ) {
+				if ( empty( $row[ $locale ] ) ) {
+					continue;
+				}
+				self::fill_service_translation( $post->ID, 'title_' . $locale, $row[ $locale ]['title'], $row['en']['title'] );
+				self::fill_service_translation( $post->ID, 'short_description_' . $locale, $row[ $locale ]['hint'], $row['en']['hint'] );
+			}
+		}
+
+		update_option( 'ju_service_menu_copy_v1', '1', false );
+	}
+
+	private static function service_menu_kind( $title ) {
+		$key = strtolower( trim( wp_strip_all_tags( (string) $title ) ) );
+		if ( preg_match( '/match|porutham|guna/', $key ) ) {
+			return 'match';
+		}
+		if ( preg_match( '/jathak|kundli|kundali|birth|horoscope/', $key ) ) {
+			return 'kundli';
+		}
+		if ( preg_match( '/prashna|prasna|ashtamangala/', $key ) ) {
+			return 'prashna';
+		}
+		if ( preg_match( '/family/', $key ) ) {
+			return 'family';
+		}
+		if ( preg_match( '/remed|parihara/', $key ) ) {
+			return 'remedies';
+		}
+		return '';
+	}
+
+	private static function write_service_field( $post_id, $key, $value ) {
+		if ( function_exists( 'update_field' ) ) {
+			update_field( $key, $value, $post_id );
+			return;
+		}
+		update_post_meta( $post_id, $key, $value );
+	}
+
+	private static function fill_service_translation( $post_id, $key, $value, $english ) {
+		$current = function_exists( 'get_field' ) ? get_field( $key, $post_id ) : get_post_meta( $post_id, $key, true );
+		$current = is_string( $current ) ? trim( wp_strip_all_tags( $current ) ) : '';
+		if ( '' !== $current && $current !== $english ) {
+			return;
+		}
+		self::write_service_field( $post_id, $key, $value );
+	}
+
+	private static function service_menu_rows() {
+		return array(
+			'kundli'   => array(
+				'en' => array( 'title' => 'Jathakam', 'hint' => 'Birth-chart reading' ),
+				'hi' => array( 'title' => 'कुंडली', 'hint' => 'जन्म कुंडली पठन' ),
+				'ta' => array( 'title' => 'குண்டலி', 'hint' => 'பிறப்பு ஜாதகப் பலன்கள்' ),
+				'ml' => array( 'title' => 'ജാതകം', 'hint' => 'ജനന ജാതക ഫലം' ),
+				'kn' => array( 'title' => 'ಕುಂಡಲಿ', 'hint' => 'ಜನ್ಮ ಜಾತಕ ಓದು' ),
+				'te' => array( 'title' => 'కుండలి', 'hint' => 'జన్మ జాతక ఫలితాలు' ),
+			),
+			'prashna'  => array(
+				'en' => array( 'title' => 'Prashna', 'hint' => 'Question-based predictions' ),
+				'hi' => array( 'title' => 'प्रश्न', 'hint' => 'प्रश्न आधारित गणना' ),
+				'ta' => array( 'title' => 'பிரசன்னம்', 'hint' => 'கேள்வி அடிப்படையிலான கணிப்புகள்' ),
+				'ml' => array( 'title' => 'പ്രശ്നം', 'hint' => 'ചോദ്യാധിഷ്ഠിത ഗണനം' ),
+				'kn' => array( 'title' => 'ಪ್ರಶ್ನೆ', 'hint' => 'ಪ್ರಶ್ನೆ ಆಧಾರಿತ ಗಣನೆ' ),
+				'te' => array( 'title' => 'ప్రశ్న', 'hint' => 'ప్రశ్న ఆధారిత గణన' ),
+			),
+			'match'    => array(
+				'en' => array( 'title' => 'Matchmaking', 'hint' => 'Guna milan' ),
+				'hi' => array( 'title' => 'विवाह मिलान', 'hint' => 'गुण मिलान' ),
+				'ta' => array( 'title' => 'திருமணப் பொருத்தம்', 'hint' => 'குணப் பொருத்தம்' ),
+				'ml' => array( 'title' => 'വിവാഹപ്പൊരുത്തം', 'hint' => 'ഗുണമേളനം' ),
+				'kn' => array( 'title' => 'ವಿವಾಹ ಹೊಂದಾಣಿಕೆ', 'hint' => 'ಗುಣ ಮಿಲನ' ),
+				'te' => array( 'title' => 'వివాహ పొంతన', 'hint' => 'గుణ మిలనం' ),
+			),
+			'family'   => array(
+				'en' => array( 'title' => 'Family guidance', 'hint' => 'Finance, career & marriage' ),
+				'hi' => array( 'title' => 'परिवार मार्गदर्शन', 'hint' => 'वित्त, करियर और विवाह' ),
+				'ta' => array( 'title' => 'குடும்ப வழிகாட்டுதல்', 'hint' => 'நிதி, தொழில் மற்றும் திருமணம்' ),
+				'ml' => array( 'title' => 'കുടുംബ മാർഗനിർദേശം', 'hint' => 'ധനം, തൊഴിൽ, വിവാഹം' ),
+				'kn' => array( 'title' => 'ಕುಟುಂಬ ಮಾರ್ಗದರ್ಶನ', 'hint' => 'ಹಣಕಾಸು, ವೃತ್ತಿ ಮತ್ತು ವಿವಾಹ' ),
+				'te' => array( 'title' => 'కుటుంబ మార్గదర్శకం', 'hint' => 'ఆర్థికం, వృత్తి మరియు వివాహం' ),
+			),
+			'remedies' => array(
+				'en' => array( 'title' => 'Remedies', 'hint' => 'Planetary doshas & obstacles' ),
+				'hi' => array( 'title' => 'उपाय', 'hint' => 'ग्रह दोष और बाधाएँ' ),
+				'ta' => array( 'title' => 'பரிகாரங்கள்', 'hint' => 'கிரக தோஷங்கள் மற்றும் தடைகள்' ),
+				'ml' => array( 'title' => 'പ്രതിവിധികൾ', 'hint' => 'ഗ്രഹദോഷങ്ങളും തടസ്സങ്ങളും' ),
+				'kn' => array( 'title' => 'ಪರಿಹಾರಗಳು', 'hint' => 'ಗ್ರಹ ದೋಷ ಮತ್ತು ಅಡೆತಡೆಗಳು' ),
+				'te' => array( 'title' => 'పరిహారాలు', 'hint' => 'గ్రహ దోషాలు మరియు అడ్డంకులు' ),
+			),
+		);
+	}
+
 	public static function rest() {
 		$out = array();
 		foreach ( self::locale_ids() as $locale ) {

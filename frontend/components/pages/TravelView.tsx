@@ -126,7 +126,7 @@ export function TravelView({
   const waHref = whatsappNumber
     ? whatsappUrl(
         whatsappNumber,
-        "Namaste. I would like to know more about travel. Please help me choose a kundali-aligned temple yatra.",
+        "Namaste. I would like to know more about travel. Please help me choose a horoscope-aligned temple yatra.",
       )
     : "";
 
@@ -177,7 +177,7 @@ export function TravelView({
         </div>
       </section>
 
-      <section ref={cardsRef} id="yatra" className="scroll-mt-24 px-4 py-10 md:px-12">
+      <section ref={cardsRef} id="yatra" className="scroll-mt-36 px-4 py-10 md:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="mb-8 flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <div>
@@ -271,7 +271,7 @@ export function TravelView({
           <SectionEyebrow className="mb-4 justify-center">
             {loc?.cta_eyebrow || "Astrological guidance before travel"}
           </SectionEyebrow>
-          <PageHeading title={loc?.cta_title || "Seeking a Customized Kundali-Calibrated Pilgrimage?"} className="max-w-3xl" />
+          <PageHeading title={loc?.cta_title || "Seeking a Customized Horoscope-Calibrated Pilgrimage?"} className="max-w-3xl" />
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-on-surface-variant">
             {loc?.cta_copy ||
               "Every soul has a karmic destination where planetary afflictions dissolve. Consult Sri Devadathan Namboothiri to determine which sacred temple vortex aligns with your current transit."}
