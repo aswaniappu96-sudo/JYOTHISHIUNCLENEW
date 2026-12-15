@@ -120,6 +120,16 @@ class JU_ACF_Fields {
 				array( 'name' => 'full_description', 'label' => 'Full description', 'type' => 'wysiwyg' ),
 			)
 		);
+		self::translation_group(
+			'testimonial_i18n',
+			'Testimonial translations',
+			'testimonial',
+			array(
+				array( 'name' => 'name', 'label' => 'Name', 'type' => 'text' ),
+				array( 'name' => 'review', 'label' => 'Review', 'type' => 'textarea' ),
+			),
+			'Edit the English name in the title above, and the English review in Testimonial details. Then open Hindi, Tamil, Malayalam, Kannada, or Telugu.'
+		);
 	}
 
 	private static function translation_group( $key, $title, $post_type, $fields, $intro = '' ) {

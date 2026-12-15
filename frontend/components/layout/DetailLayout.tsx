@@ -1,9 +1,12 @@
+"use client";
+
 import { BrandText } from "@/components/brand/BrandText";
 import { CmsHtml } from "@/components/brand/CmsHtml";
 import { PageHeading } from "@/components/home/SectionHeading";
 import { KICKER, LEAD } from "@/lib/layout";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { MediaFrame } from "@/components/ui/MediaFrame";
+import { useLocalizedList } from "@/lib/localized";
 import { whatsappUrl } from "@/lib/whatsapp";
 import type { Testimonial, WPImage } from "@/types/wordpress";
 
@@ -30,6 +33,7 @@ export function DetailLayout({
   extraActions?: React.ReactNode;
   testimonials?: Testimonial[];
 }) {
+  const quotes = useLocalizedList(testimonials);
   return (
     <>
       <section className="px-5 py-16">
@@ -64,11 +68,11 @@ export function DetailLayout({
             ))}
           </div>
         ) : null}
-        {testimonials.length ? (
+        {quotes.length ? (
           <div className="mt-12">
             <h2 className="font-serif text-[40px] font-medium leading-[0.95] tracking-[-0.03em] text-[#9A6F3A] dark:text-[#e5c378] sm:text-[52px]">What families say</h2>
             <div className="mt-6 grid gap-4">
-              {testimonials.map((item) => (
+              {quotes.map((item) => (
                 <blockquote key={item.id} className="glass-card rounded-3xl p-5">
                   <p className="text-sm leading-relaxed text-on-surface-variant">“{item.review}”</p>
                   <footer className="mt-3 font-serif text-lg text-primary">{item.name}</footer>

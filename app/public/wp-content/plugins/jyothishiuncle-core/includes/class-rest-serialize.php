@@ -156,6 +156,10 @@ class JU_REST_Serialize {
 			'rating'        => (int) self::meta( $post->ID, 'rating', 5 ),
 			'image'         => self::image( get_post_thumbnail_id( $post ) ),
 			'display_order' => (int) self::meta( $post->ID, 'display_order', 10 ),
+			'i18n'          => self::i18n_pack(
+				$post->ID,
+				array( 'name', 'review' )
+			),
 		);
 	}
 

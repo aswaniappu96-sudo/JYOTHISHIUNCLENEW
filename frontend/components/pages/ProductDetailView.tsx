@@ -8,7 +8,7 @@ import { ProductEnquireForm } from "@/components/pages/ProductEnquireForm";
 import { ProductGallery } from "@/components/pages/ProductGallery";
 import { PageHeading } from "@/components/home/SectionHeading";
 import { htmlListItems, stripPublicPrices, telHref } from "@/lib/html";
-import { useLocalized } from "@/lib/localized";
+import { useLocalized, useLocalizedList } from "@/lib/localized";
 import { imageSrc } from "@/lib/media";
 import { PRODUCTS_PATH } from "@/lib/siteRoutes";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -67,6 +67,7 @@ export function ProductDetailView({
   testimonials?: Testimonial[];
 }) {
   const product = useLocalized(raw);
+  const quotes = useLocalizedList(testimonials);
   const title = stripPublicPrices(product.title);
   const summary = stripPublicPrices(product.short_description);
   const aboutHtml = stripPublicPrices(product.full_description).replace(/\s*This page never shows a price\.?/gi, "");
@@ -258,12 +259,12 @@ export function ProductDetailView({
         </div>
       </section>
 
-      {testimonials.length ? (
+      {quotes.length ? (
         <section className="mx-auto max-w-7xl px-4 py-16 md:px-12">
           <p className="text-center text-[11px] font-bold tracking-[0.22em] text-primary uppercase">From families</p>
           <h2 className="mt-1 text-center font-serif text-[40px] font-medium leading-[0.95] tracking-[-0.03em] text-[#9A6F3A] dark:text-[#e5c378] sm:text-[52px]">Words from seekers</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {testimonials.slice(0, 3).map((item) => (
+            {quotes.slice(0, 3).map((item) => (
               <blockquote key={item.id} className="flex flex-col justify-between rounded-2xl bg-surface-container p-6 shadow-md">
                 <p className="text-sm leading-relaxed text-on-surface italic">“{stripPublicPrices(item.review)}”</p>
                 <footer className="mt-4 font-semibold text-primary">{item.name}</footer>

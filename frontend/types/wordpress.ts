@@ -135,6 +135,7 @@ export type Testimonial = {
   rating: number;
   image: WPImage;
   display_order: number;
+  i18n?: ContentI18n;
 };
 
 export type Article = {
