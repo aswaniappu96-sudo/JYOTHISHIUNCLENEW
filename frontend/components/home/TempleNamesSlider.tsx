@@ -80,7 +80,7 @@ export function TempleNamesSlider({ vendors = [] }: { vendors?: Vendor[] }) {
           {stream.map((temple, index) => {
             const src = liveCatalogPhoto("temple", temple.slug, imageSrc(temple.featured_image));
             const initial = (temple.title || "T").trim().charAt(0).toUpperCase();
-            const kind = templeKind(temple.title || "");
+            const kind = temple.deity?.trim() || templeKind(`${temple.slug || ""} ${temple.title || ""}`);
             return (
               <div
                 key={`${temple.slug || temple.id}-${index}`}

@@ -82,6 +82,7 @@ export type Pooja = ContentCard & {
 
 export type Vendor = ContentCard & {
   location?: string;
+  deity?: string;
   full_description: string;
   pooja_ids?: number[];
 };

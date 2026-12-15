@@ -237,7 +237,7 @@ export function PoojaTemplesSection({
           </div>
           <div className="mt-4">
             <p className="text-[11px] font-medium tracking-wide text-[#9A7A4A]">
-              {templeKind(selected.title)}
+              {selected.deity?.trim() || templeKind(`${selected.slug || ""} ${selected.title || ""}`)}
               {showPlace ? ` · ${featuredPlace}` : ""}
             </p>
             <h3 className="mt-1 font-serif text-[20px] font-medium leading-snug text-[#1A1106]">{selected.title}</h3>
