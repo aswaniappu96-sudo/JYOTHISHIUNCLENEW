@@ -41,13 +41,15 @@ class JU_ACF_Fields {
 			'pooja_i18n',
 			'Pooja translations',
 			'pooja',
-			array(
-				array( 'name' => 'title', 'label' => 'Title', 'type' => 'text' ),
-				array( 'name' => 'short_description', 'label' => 'Short description', 'type' => 'textarea' ),
-				array( 'name' => 'full_description', 'label' => 'Full description', 'type' => 'wysiwyg' ),
-				array( 'name' => 'benefits', 'label' => 'Benefits', 'type' => 'wysiwyg' ),
-				array( 'name' => 'requirements', 'label' => 'Requirements', 'type' => 'wysiwyg' ),
-			)
+				array(
+					array( 'name' => 'title', 'label' => 'Title', 'type' => 'text' ),
+					array( 'name' => 'deity', 'label' => 'Deity line', 'type' => 'text' ),
+					array( 'name' => 'card_note', 'label' => 'Card note', 'type' => 'text' ),
+					array( 'name' => 'short_description', 'label' => 'Short description', 'type' => 'textarea' ),
+					array( 'name' => 'full_description', 'label' => 'Full description', 'type' => 'wysiwyg' ),
+					array( 'name' => 'benefits', 'label' => 'Benefits', 'type' => 'wysiwyg' ),
+					array( 'name' => 'requirements', 'label' => 'Requirements', 'type' => 'wysiwyg' ),
+				)
 		);
 		self::translation_group(
 			'product_i18n',
@@ -189,6 +191,17 @@ class JU_ACF_Fields {
 				'fields'   => array_merge(
 					self::common_content_fields( 'pooja' ),
 					array(
+						self::field( 'field_pooja_deity', 'deity', 'Deity line', 'text', 'Shown above the title on the card. Example: Lord Ganesha. Translate it in the language tabs.' ),
+						array(
+							'key'          => 'field_pooja_duration',
+							'label'        => 'Duration (minutes)',
+							'name'         => 'duration_minutes',
+							'type'         => 'number',
+							'min'          => 0,
+							'step'         => 5,
+							'instructions' => 'Example: 45. The website adds the word for minutes in the selected language.',
+						),
+						self::field( 'field_pooja_card_note', 'card_note', 'Card note', 'text', 'Shown after the duration. Example: Samagri included. Translate it in the language tabs.' ),
 						self::field( 'field_pooja_benefits', 'benefits', 'Benefits', 'wysiwyg', 'Use a short bullet list.' ),
 						self::field( 'field_pooja_requirements', 'requirements', 'Requirements', 'wysiwyg', 'Items the family should keep ready.' ),
 						self::true_false( 'field_pooja_booking', 'booking_enabled', 'Allow booking', 1 ),

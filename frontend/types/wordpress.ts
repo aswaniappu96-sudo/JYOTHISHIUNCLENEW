@@ -69,6 +69,9 @@ export type ContentCard = {
 
 export type Pooja = ContentCard & {
   full_description: string;
+  deity?: string;
+  duration_minutes?: number;
+  card_note?: string;
   benefits: string;
   requirements: string;
   gallery: NonNullable<WPImage>[];

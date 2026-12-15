@@ -503,8 +503,64 @@ class JU_I18n {
 		update_option( 'ju_service_menu_copy_v1', '1', false );
 	}
 
+	/**
+	 * Copy the card deity, duration, and note onto each pooja so editors can translate them.
+	 */
+	public static function migrate_pooja_card_lines() {
+		if ( get_option( 'ju_pooja_card_lines_v1' ) ) {
+			return;
+		}
+
+		$posts = get_posts(
+			array(
+				'post_type'      => 'pooja',
+				'post_status'    => array( 'publish', 'draft', 'private' ),
+				'posts_per_page' => 100,
+				'no_found_rows'  => true,
+			)
+		);
+		foreach ( $posts as $post ) {
+			$look = self::pooja_card_look( $post->post_title . ' ' . $post->post_name );
+			$deity = function_exists( 'get_field' ) ? get_field( 'deity', $post->ID ) : get_post_meta( $post->ID, 'deity', true );
+			$note  = function_exists( 'get_field' ) ? get_field( 'card_note', $post->ID ) : get_post_meta( $post->ID, 'card_note', true );
+			$mins  = function_exists( 'get_field' ) ? get_field( 'duration_minutes', $post->ID ) : get_post_meta( $post->ID, 'duration_minutes', true );
+			if ( ! is_string( $deity ) || '' === trim( $deity ) ) {
+				self::write_service_field( $post->ID, 'deity', $look['deity'] );
+			}
+			if ( ! is_string( $note ) || '' === trim( wp_strip_all_tags( $note ) ) ) {
+				self::write_service_field( $post->ID, 'card_note', $look['note'] );
+			}
+			if ( '' === $mins || null === $mins || false === $mins || 0 === (int) $mins ) {
+				self::write_service_field( $post->ID, 'duration_minutes', $look['mins'] );
+			}
+		}
+
+		update_option( 'ju_pooja_card_lines_v1', '1', false );
+	}
+
+	private static function pooja_card_look( $title ) {
+		$key = strtolower( (string) $title );
+		if ( preg_match( '/ganapathi|ganesha|ganesh/', $key ) ) {
+			return array( 'deity' => 'Lord Ganesha', 'mins' => 45, 'note' => 'Samagri included' );
+		}
+		if ( preg_match( '/sudarshan/', $key ) ) {
+			return array( 'deity' => 'Lord Vishnu', 'mins' => 75, 'note' => 'Priest + Samagri' );
+		}
+		if ( preg_match( '/mrityunjaya|mrityunjay/', $key ) ) {
+			return array( 'deity' => 'Lord Shiva', 'mins' => 60, 'note' => 'Sankalpa included' );
+		}
+		if ( preg_match( '/aghora/', $key ) ) {
+			return array( 'deity' => 'Aghora Bhairava', 'mins' => 90, 'note' => 'Temple fire kund' );
+		}
+		return array( 'deity' => 'Temple rite', 'mins' => 60, 'note' => 'Samagri included' );
+	}
+
 	private static function service_menu_kind( $title ) {
 		$key = strtolower( trim( wp_strip_all_tags( (string) $title ) ) );
+		// Ashtamangala Prasnam is its own service. Do not rename it to Prashna.
+		if ( preg_match( '/ashtamangala|thamboola/', $key ) ) {
+			return '';
+		}
 		if ( preg_match( '/match|porutham|guna/', $key ) ) {
 			return 'match';
 		}

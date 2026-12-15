@@ -30,6 +30,9 @@ class JU_REST_Serialize {
 			self::card( $post ),
 			array(
 				'full_description' => self::html_meta( $post->ID, 'full_description', $post->post_content ),
+				'deity'            => (string) self::meta( $post->ID, 'deity' ),
+				'duration_minutes' => (int) self::meta( $post->ID, 'duration_minutes', 0 ),
+				'card_note'        => (string) self::meta( $post->ID, 'card_note' ),
 				'benefits'         => self::html_meta( $post->ID, 'benefits' ),
 				'requirements'     => self::html_meta( $post->ID, 'requirements' ),
 				'gallery'          => self::gallery( $post->ID ),
@@ -38,7 +41,7 @@ class JU_REST_Serialize {
 				'whatsapp_message' => (string) self::meta( $post->ID, 'whatsapp_message', 'Hello, I am interested in ' . $post->post_title . '.' ),
 				'i18n'             => self::i18n_pack(
 					$post->ID,
-					array( 'title', 'short_description', 'full_description', 'benefits', 'requirements' ),
+					array( 'title', 'deity', 'card_note', 'short_description', 'full_description', 'benefits', 'requirements' ),
 					array( 'full_description', 'benefits', 'requirements' )
 				),
 			)

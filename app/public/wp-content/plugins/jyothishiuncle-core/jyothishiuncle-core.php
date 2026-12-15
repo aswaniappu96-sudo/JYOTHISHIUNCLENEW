@@ -74,6 +74,7 @@ add_action( 'init', array( 'JU_I18n', 'migrate_slide_three' ) );
 add_action( 'init', array( 'JU_I18n', 'migrate_kundli_to_horoscope' ) );
 add_action( 'init', array( 'JU_I18n', 'migrate_tamil_pdf' ) );
 add_action( 'init', array( 'JU_I18n', 'migrate_service_menu_copy' ) );
+add_action( 'init', array( 'JU_I18n', 'migrate_pooja_card_lines' ) );
 add_action( 'init', array( 'JU_Settings', 'repair_hero_slides' ) );
 add_action( 'init', array( 'JU_REST', 'sync_astrologer_slugs' ), 40 );
 add_action( 'init', array( 'JU_REST', 'remove_restored_sample_astrologers' ), 41 );

@@ -203,6 +203,9 @@ export function PoojaSection({
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map((pooja, index) => {
             const look = poojaLook(`${pooja.slug} ${pooja.title}`);
+            const deity = pooja.deity?.trim() || look.deity;
+            const mins = pooja.duration_minutes && pooja.duration_minutes > 0 ? pooja.duration_minutes : look.mins;
+            const extra = pooja.card_note?.trim() || look.extra;
             const src = liveCatalogPhoto(
               "pooja",
               pooja.slug,
@@ -244,11 +247,11 @@ export function PoojaSection({
                 <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
                   <p className="flex items-center gap-1.5 text-[11px] font-medium text-[#9A8560]">
                     <span className="h-1 w-1 rounded-full bg-[#C4A227]" />
-                    {look.deity}
+                    {deity}
                   </p>
                   <p className="mt-2 inline-flex items-center gap-1.5 text-[12px] text-[#7a6448]">
                     <ClockGlyph />
-                    {t("pooja.mins", { n: look.mins })} · {look.extra}
+                    {t("pooja.mins", { n: mins })} · {extra}
                   </p>
                   <h3 className="mt-2 font-serif text-[20px] leading-snug text-[#1A1106]">{pooja.title}</h3>
                   {pooja.short_description ? (
