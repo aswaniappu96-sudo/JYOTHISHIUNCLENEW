@@ -34,21 +34,21 @@ function usableWhatsapp(value?: string) {
 const SLIDES = [
   {
     src: "/images/hero/banner-temple.jpg",
-    position: "object-[70%_center]",
+    position: "object-[64%_42%] lg:object-[70%_center]",
     kicker: "hero.kicker1",
     title: "hero.title1",
     copy: "hero.copy1",
   },
   {
     src: "/images/hero/banner-homam.jpg",
-    position: "object-center",
+    position: "object-[center_62%] lg:object-center",
     kicker: "hero.kicker2",
     title: "hero.title2",
     copy: "hero.copy2",
   },
   {
     src: "/images/hero/banner-yatra.jpg",
-    position: "object-[68%_center]",
+    position: "object-[76%_center] lg:object-[68%_center]",
     kicker: "hero.kicker3",
     title: "hero.title3",
     copy: "hero.copy3",
@@ -235,26 +235,28 @@ export function Hero({
   }, [astroPortraits.length]);
 
   return (
-    <section data-hero className={`relative z-20 flex min-h-dvh w-full flex-col overflow-hidden ${HEADER_PULL}`}>
+    <section data-hero className={`relative z-20 flex min-h-dvh w-full flex-col overflow-hidden bg-[#1c1008] ${HEADER_PULL}`}>
       <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden pt-28 pb-10 md:pt-32 md:pb-14">
-        {slides.map((item, i) => (
-          <img
-            key={SLIDES[i].src}
-            src={item.src}
-            alt=""
-            onError={(event) => {
-              const img = event.currentTarget;
-              if (img.dataset.fallback === "1") return;
-              img.dataset.fallback = "1";
-              img.src = SLIDES[i].src;
-            }}
-            className={`absolute inset-0 h-full w-full object-cover ${item.position} transition-opacity duration-1000 ${
-              i === index ? "opacity-100" : "opacity-0"
-            }`}
-          />
-        ))}
-        <div className="absolute inset-0 bg-linear-to-r from-[#1c1008]/88 via-[#1c1008]/42 to-transparent" />
-        <div className="absolute inset-x-0 top-0 h-44 bg-linear-to-b from-[#1c1008]/55 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-dvh overflow-hidden lg:inset-0 lg:h-auto">
+          {slides.map((item, i) => (
+            <img
+              key={SLIDES[i].src}
+              src={item.src}
+              alt=""
+              onError={(event) => {
+                const img = event.currentTarget;
+                if (img.dataset.fallback === "1") return;
+                img.dataset.fallback = "1";
+                img.src = SLIDES[i].src;
+              }}
+              className={`absolute inset-x-0 top-0 h-[78dvh] w-full object-cover [mask-image:linear-gradient(to_bottom,#000_58%,transparent_100%)] lg:inset-0 lg:h-full lg:[mask-image:none] ${item.position} transition-opacity duration-1000 ${
+                i === index ? "opacity-100" : "opacity-0"
+              }`}
+            />
+          ))}
+          <div className="absolute inset-0 bg-linear-to-b from-[#1c1008]/42 via-transparent to-transparent lg:bg-linear-to-r lg:from-[#1c1008]/88 lg:via-[#1c1008]/42 lg:to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-[#1c1008]/35 to-transparent lg:h-44 lg:from-[#1c1008]/55" />
+        </div>
         <div className="pointer-events-none absolute inset-0 z-[8] hidden items-center justify-center lg:flex">
           <CosmicMandala
             size="md"

@@ -1,6 +1,6 @@
 export const SHELL = "mx-auto w-full max-w-[1760px] px-4 sm:px-6 lg:px-8";
-export const HEADER_PAD = "pt-[104px] md:pt-[120px]";
-export const HEADER_PULL = "-mt-[104px] md:-mt-[120px]";
+export const HEADER_PAD = "pt-[112px] md:pt-[128px]";
+export const HEADER_PULL = "-mt-[112px] md:-mt-[128px]";
 export const SECTION_INNER = "relative mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-[56px]";
 export const SECTION = "relative w-full py-5 md:py-6";
 export const KICKER = "text-[11px] font-bold uppercase tracking-[0.22em] text-primary";

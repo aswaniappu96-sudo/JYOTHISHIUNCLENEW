@@ -84,7 +84,7 @@ export default async function RootLayout({
         {settings ? <JsonLd settings={settings} /> : null}
         <Providers initialStrings={settings?.i18n || {}}>
           <div className="relative z-10">
-            <Suspense fallback={<header className="fixed top-0 z-50 h-[104px] w-full bg-surface-lowest/95 md:h-[120px]" />}>
+            <Suspense fallback={<header className="fixed top-0 z-50 h-[112px] w-full bg-surface-lowest/95 md:h-[128px]" />}>
               <Header
                 logoUrl={mediaUrl(settings?.logo?.full || settings?.logo?.url || settings?.logo_url) || undefined}
                 services={services}

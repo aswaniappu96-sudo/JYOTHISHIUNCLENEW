@@ -6,10 +6,10 @@ export const SOCIAL_FALLBACK = {
 
 function InstagramIcon({ line = false }: { line?: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" className={line ? "h-[17px] w-[17px]" : "h-[18px] w-[18px]"} fill="none" aria-hidden>
-      <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.6" />
-      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.6" />
-      <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" />
+    <svg viewBox="0 0 24 24" className={line ? "h-4 w-4" : "h-[18px] w-[18px]"} fill="none" aria-hidden>
+      <rect x="5" y="5" width="14" height="14" rx="4" stroke="currentColor" strokeWidth="1.7" />
+      <circle cx="12" cy="12" r="3.15" stroke="currentColor" strokeWidth="1.7" />
+      <circle cx="16.35" cy="7.7" r="0.9" fill="currentColor" />
     </svg>
   );
 }
@@ -17,8 +17,14 @@ function InstagramIcon({ line = false }: { line?: boolean }) {
 function FacebookIcon({ line = false }: { line?: boolean }) {
   if (line) {
     return (
-      <svg viewBox="0 0 24 24" className="h-[17px] w-[17px]" fill="none" aria-hidden>
-        <path d="M15 7h-2.2A3.3 3.3 0 0 0 9.5 10.3V12H8v2.4h1.5V19H12v-4.6h2.1l.4-2.4H12v-1.4c0-.6.3-1 1-1H15V7Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden>
+        <path
+          d="M16 7.4H13.2c-1.8 0-3 1.3-3 3V17.6M8 12.2h6.4"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
     );
   }
@@ -32,9 +38,9 @@ function FacebookIcon({ line = false }: { line?: boolean }) {
 function YouTubeIcon({ line = false }: { line?: boolean }) {
   if (line) {
     return (
-      <svg viewBox="0 0 24 24" className="h-[17px] w-[17px]" fill="none" aria-hidden>
-        <rect x="2.8" y="6.5" width="18.4" height="11" rx="3" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M10.4 9.6v4.8L15 12l-4.6-2.4Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden>
+        <rect x="4.2" y="7.2" width="15.6" height="9.6" rx="2.4" stroke="currentColor" strokeWidth="1.7" />
+        <path d="M10.4 10.1v3.8L14.6 12l-4.2-1.9Z" fill="currentColor" />
       </svg>
     );
   }
@@ -100,7 +106,7 @@ export function SocialLinks({
           title={label}
           className={
             gold
-              ? `inline-flex ${iconClassName} items-center justify-center rounded-full border border-[#e5c378] bg-transparent text-[#e5c378] transition hover:bg-[#e5c378]/15`
+              ? "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[#e5c378] bg-transparent text-[#e5c378] transition hover:bg-[#e5c378]/15"
               : `inline-flex ${iconClassName} items-center justify-center rounded-full text-white shadow-[0_6px_16px_rgba(0,0,0,0.28)] ring-2 ring-white/80 transition hover:scale-110 ${tone}`
           }
         >
