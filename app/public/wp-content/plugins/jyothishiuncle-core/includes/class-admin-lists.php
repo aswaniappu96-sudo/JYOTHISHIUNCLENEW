@@ -18,6 +18,8 @@ class JU_Admin_Lists {
 		}
 		add_filter( 'manage_vendor_posts_columns', array( __CLASS__, 'vendor_columns' ) );
 		add_action( 'manage_vendor_posts_custom_column', array( __CLASS__, 'vendor_column' ), 10, 2 );
+		add_filter( 'manage_product_posts_columns', array( __CLASS__, 'product_columns' ) );
+		add_action( 'manage_product_posts_custom_column', array( __CLASS__, 'product_column' ), 10, 2 );
 		add_action( 'admin_init', array( __CLASS__, 'block_customers' ) );
 		add_filter( 'show_admin_bar', array( __CLASS__, 'admin_bar' ) );
 	}
@@ -31,6 +33,24 @@ class JU_Admin_Lists {
 			}
 		}
 		return $next;
+	}
+
+	public static function product_columns( $columns ) {
+		$next = array();
+		foreach ( $columns as $key => $label ) {
+			$next[ $key ] = $label;
+			if ( 'title' === $key ) {
+				$next['card_label'] = 'Card label';
+			}
+		}
+		return $next;
+	}
+
+	public static function product_column( $column, $post_id ) {
+		if ( 'card_label' !== $column ) {
+			return;
+		}
+		echo esc_html( (string) JU_REST_Serialize::meta( $post_id, 'card_label' ) );
 	}
 
 	public static function vendor_column( $column, $post_id ) {

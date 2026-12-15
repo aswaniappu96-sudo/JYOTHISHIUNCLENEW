@@ -89,6 +89,7 @@ export type Vendor = ContentCard & {
 
 export type Product = ContentCard & {
   full_description: string;
+  card_label?: string;
   product_info: string;
   availability: string;
   gallery: NonNullable<WPImage>[];

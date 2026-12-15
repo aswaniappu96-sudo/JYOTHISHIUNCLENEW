@@ -70,6 +70,7 @@ class JU_REST_Serialize {
 			self::card( $post ),
 			array(
 				'full_description' => self::html_meta( $post->ID, 'full_description', $post->post_content ),
+				'card_label'       => (string) self::meta( $post->ID, 'card_label' ),
 				'product_info'     => self::html_meta( $post->ID, 'product_info' ),
 				'availability'     => (string) self::meta( $post->ID, 'availability', 'in_stock' ),
 				'categories'       => self::post_terms( $post->ID, 'product_category' ),
@@ -77,7 +78,7 @@ class JU_REST_Serialize {
 				'whatsapp_message' => (string) self::meta( $post->ID, 'whatsapp_message', 'Hello, I am interested in ' . $post->post_title . '.' ),
 				'i18n'             => self::i18n_pack(
 					$post->ID,
-					array( 'title', 'short_description', 'full_description', 'product_info' ),
+					array( 'title', 'card_label', 'short_description', 'full_description', 'product_info' ),
 					array( 'full_description', 'product_info' )
 				),
 			)

@@ -57,6 +57,7 @@ class JU_ACF_Fields {
 			'product',
 			array(
 				array( 'name' => 'title', 'label' => 'Title', 'type' => 'text' ),
+				array( 'name' => 'card_label', 'label' => 'Card label', 'type' => 'text' ),
 				array( 'name' => 'short_description', 'label' => 'Short description', 'type' => 'textarea' ),
 				array( 'name' => 'full_description', 'label' => 'Full description', 'type' => 'wysiwyg' ),
 				array( 'name' => 'product_info', 'label' => 'Product information', 'type' => 'wysiwyg' ),
@@ -222,6 +223,7 @@ class JU_ACF_Fields {
 				'fields'   => array_merge(
 					self::common_content_fields( 'product' ),
 					array(
+						self::field( 'field_product_card_label', 'card_label', 'Card label', 'text', 'Shown above the product name. Example: Rudraksha. Translate it in the language tabs.' ),
 						array(
 							'key'     => 'field_product_availability',
 							'label'   => 'Availability',

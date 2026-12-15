@@ -555,6 +555,56 @@ class JU_I18n {
 		return array( 'deity' => 'Temple rite', 'mins' => 60, 'note' => 'Samagri included' );
 	}
 
+	/**
+	 * Store the product card label so editors can translate Rudraksha, Mala, and the other labels.
+	 */
+	public static function migrate_product_card_labels() {
+		if ( get_option( 'ju_product_card_label_v1' ) ) {
+			return;
+		}
+
+		$posts = get_posts(
+			array(
+				'post_type'      => 'product',
+				'post_status'    => array( 'publish', 'draft', 'private' ),
+				'posts_per_page' => 100,
+				'no_found_rows'  => true,
+			)
+		);
+		foreach ( $posts as $post ) {
+			$current = function_exists( 'get_field' ) ? get_field( 'card_label', $post->ID ) : get_post_meta( $post->ID, 'card_label', true );
+			if ( is_string( $current ) && '' !== trim( $current ) ) {
+				continue;
+			}
+			self::write_service_field( $post->ID, 'card_label', self::product_card_label( $post->post_title . ' ' . $post->post_name ) );
+		}
+
+		update_option( 'ju_product_card_label_v1', '1', false );
+	}
+
+	private static function product_card_label( $title ) {
+		$key = strtolower( (string) $title );
+		if ( preg_match( '/rudraksha/', $key ) ) {
+			return 'Rudraksha';
+		}
+		if ( preg_match( '/yantra/', $key ) ) {
+			return 'Yantra';
+		}
+		if ( preg_match( '/ghee/', $key ) ) {
+			return 'Puja samagri';
+		}
+		if ( preg_match( '/incense|agarbatti|dhoop/', $key ) ) {
+			return 'Incense';
+		}
+		if ( preg_match( '/mala|bead/', $key ) ) {
+			return 'Mala';
+		}
+		if ( preg_match( '/stone|gem|navratna/', $key ) ) {
+			return 'Gem';
+		}
+		return 'Spiritual item';
+	}
+
 	private static function service_menu_kind( $title ) {
 		$key = strtolower( trim( wp_strip_all_tags( (string) $title ) ) );
 		// Ashtamangala Prasnam is its own service. Do not rename it to Prashna.

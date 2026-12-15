@@ -147,7 +147,7 @@ export function ProductSection({
             const summary = stripPublicPrices(product.short_description);
             const src = imageSrc(product.featured_image);
             const loved = index === 0 || index === cards.length - 1;
-            const kind = productKind(`${product.slug} ${title}`);
+            const kind = product.card_label?.trim() || productKind(`${product.slug || ""} ${title}`);
             const notes = notesFor(index, t);
             const waHref = whatsappNumber
               ? whatsappUrl(whatsappNumber, product.whatsapp_message || `Namaste. I would like to know more about ${title}.`)
