@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { BookConsultationButton } from "@/components/portal/BookConsultationButton";
 import { BrandLogo } from "@/components/layout/BrandLogo";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 import { ScrollSutra } from "@/components/layout/ScrollSutra";
 import { usePortal } from "@/components/portal/PortalProvider";
 import { POOJAS_PATH, PRODUCTS_PATH, isPoojasNav, isProductsNav } from "@/lib/siteRoutes";
@@ -168,9 +169,15 @@ function ServiceMega({
 export function Header({
   logoUrl: _logoUrl,
   services = [],
+  instagram,
+  facebook,
+  youtube,
 }: {
   logoUrl?: string;
   services?: AstrologyService[];
+  instagram?: string;
+  facebook?: string;
+  youtube?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
@@ -197,10 +204,10 @@ export function Header({
     const update = () => {
       const hero = document.querySelector<HTMLElement>("[data-hero]");
       if (!hero) {
-        setOverHero(window.scrollY < 80);
+        setOverHero(window.scrollY < 130);
         return;
       }
-      setOverHero(hero.getBoundingClientRect().bottom > 96);
+      setOverHero(hero.getBoundingClientRect().bottom > 130);
     };
     update();
     const hero = document.querySelector<HTMLElement>("[data-hero]");
@@ -230,6 +237,10 @@ export function Header({
         overHero ? "bg-transparent text-[#fff8ec]" : "bg-surface-lowest/95 text-primary backdrop-blur-md"
       }`}
     >
+      <div className="flex h-10 items-center justify-between gap-3 bg-[#1A1106] px-4 md:px-8 lg:px-10">
+        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#e5c378] sm:text-[11px]">Follow</p>
+        <SocialLinks instagram={instagram} facebook={facebook} youtube={youtube} iconClassName="h-8 w-8" />
+      </div>
       <div className="relative flex h-16 w-full items-center justify-between px-4 md:h-20 md:px-8 lg:px-10">
         <Link href="/" className="relative z-10 flex h-full min-w-0 max-w-[74vw] items-center sm:max-w-[320px] lg:max-w-[380px]">
           <BrandLogo light={overHero} className="h-10 md:h-12" />
@@ -374,6 +385,10 @@ export function Header({
 
       {open ? (
         <nav className="max-h-[70vh] overflow-y-auto border-t border-outline-variant/60 bg-surface-lowest px-5 py-4 xl:hidden" aria-label="Mobile">
+          <div className="mb-4 flex items-center justify-between rounded-2xl bg-[#1A1106] px-3 py-2.5">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#e5c378]">Follow</p>
+            <SocialLinks instagram={instagram} facebook={facebook} youtube={youtube} iconClassName="h-9 w-9" />
+          </div>
           <div className="flex flex-col gap-3 text-sm font-medium tracking-wide text-primary">
             {primaryNav.map((item) =>
               item.match === "services" ? (

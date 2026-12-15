@@ -84,10 +84,13 @@ export default async function RootLayout({
         {settings ? <JsonLd settings={settings} /> : null}
         <Providers initialStrings={settings?.i18n || {}}>
           <div className="relative z-10">
-            <Suspense fallback={<header className="fixed top-0 z-50 h-16 w-full bg-surface-lowest/95 md:h-20" />}>
+            <Suspense fallback={<header className="fixed top-0 z-50 h-[104px] w-full bg-surface-lowest/95 md:h-[120px]" />}>
               <Header
                 logoUrl={mediaUrl(settings?.logo?.full || settings?.logo?.url || settings?.logo_url) || undefined}
                 services={services}
+                instagram={settings?.social_instagram}
+                facebook={settings?.social_facebook}
+                youtube={settings?.social_youtube}
               />
             </Suspense>
             <main className={`ju-main ${HEADER_PAD}`}>

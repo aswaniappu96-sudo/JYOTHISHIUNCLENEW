@@ -238,7 +238,7 @@ export function PrefsDock() {
 
   return (
     <div
-      className={`fixed right-4 top-20 z-[60] flex flex-col items-end gap-2 transition duration-200 ease-out md:right-7 md:top-24 ${
+      className={`fixed right-4 top-[112px] z-[60] flex flex-col items-end gap-2 transition duration-200 ease-out md:right-7 md:top-[128px] ${
         away ? "pointer-events-none translate-x-3 opacity-0 md:pointer-events-auto md:translate-x-0 md:opacity-100" : "opacity-100"
       }`}
     >
