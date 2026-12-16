@@ -85,9 +85,10 @@ class JU_ACF_Fields {
 				array( 'name' => 'excerpt', 'label' => 'Excerpt', 'type' => 'textarea' ),
 				array( 'name' => 'writer_name', 'label' => 'Publisher name', 'type' => 'text' ),
 				array( 'name' => 'category_name', 'label' => 'Category name', 'type' => 'text' ),
+				array( 'name' => 'action_label', 'label' => 'Button name', 'type' => 'text' ),
 				array( 'name' => 'content', 'label' => 'Article body', 'type' => 'wysiwyg' ),
 			),
-			'Edit the English title and excerpt above. Edit the English publisher name and category name in the Writer box. Then open Hindi, Tamil, Malayalam, Kannada, or Telugu.'
+			'Edit the English title and excerpt above. Edit the English publisher name, category name, and button name in the Writer box. Then open Hindi, Tamil, Malayalam, Kannada, or Telugu.'
 		);
 		self::translation_group(
 			'travel_i18n',
@@ -725,6 +726,25 @@ class JU_ACF_Fields {
 						'Category name',
 						'text',
 						'Shown on the article card and as a filter tab. Example: Homam. Translate it in the language tabs.'
+					),
+					self::field(
+						'field_article_action_label',
+						'action_label',
+						'Button name',
+						'text',
+						'The booking button on this article. Example: Book pooja or Talk to astrologer. Translate it in the language tabs.'
+					),
+					array(
+						'key'           => 'field_article_action_kind',
+						'label'         => 'Button goes to',
+						'name'          => 'action_kind',
+						'type'          => 'select',
+						'choices'       => array(
+							'pooja'      => 'Book pooja',
+							'astrologer' => 'Talk to astrologer',
+						),
+						'default_value' => 'astrologer',
+						'instructions'  => 'Where the button opens. The button name can say something else in each language.',
 					),
 				),
 				'location' => self::location( 'post' ),

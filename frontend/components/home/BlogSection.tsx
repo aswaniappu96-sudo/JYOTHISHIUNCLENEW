@@ -27,11 +27,20 @@ function articleCategoryName(article: Article) {
   return articleCategory(article);
 }
 
-function serviceFor(category: string) {
-  if (/temple|pooja|homam|dosha|remed/i.test(category)) {
-    return { label: "Book pooja", href: POOJAS_PATH };
-  }
-  return { label: "Talk to astrologer", href: "/#consultation" };
+const RAIL_PAGE = 4;
+
+function articleButton(article: Article, fallbackLabel: { pooja: string; astrologer: string }) {
+  const label = article.action_label?.trim() || "";
+  const kind =
+    article.action_kind === "pooja" || article.action_kind === "astrologer"
+      ? article.action_kind
+      : /pooja|homam|temple|yatra|பூஜை|ஹோம/i.test(`${label} ${articleCategory(article)}`)
+        ? "pooja"
+        : "astrologer";
+  return {
+    label: label || (kind === "pooja" ? fallbackLabel.pooja : fallbackLabel.astrologer),
+    href: kind === "pooja" ? POOJAS_PATH : "/#consultation",
+  };
 }
 
 function readMins(article: Article) {
@@ -49,6 +58,7 @@ export function BlogSection({ articles }: { articles: Article[] }) {
   const list = useJuList<Article>("/articles", articles);
   const localized = useLocalizedList(list);
   const [topic, setTopic] = useState("all");
+  const [railCount, setRailCount] = useState(RAIL_PAGE);
   const tabs = useMemo(() => {
     const seen = new Set<string>();
     const next: { key: string; label: string }[] = [];
@@ -70,9 +80,10 @@ export function BlogSection({ articles }: { articles: Article[] }) {
 
   if (!localized.length) return null;
 
-  const featured = filtered[0];
-  const rail = filtered.slice(1, 5);
-  const grid = (topic === "all" ? filtered.slice(5) : filtered).slice(0, 6);
+  const featured = localized[0];
+  const rightPool = topic === "all" ? localized.filter((item) => item.id !== featured.id) : filtered;
+  const rail = rightPool.slice(0, railCount);
+  const more = rightPool.length - rail.length;
 
   return (
     <section id="articles" className="relative w-full overflow-hidden scroll-mt-36 py-12 md:py-16 lg:py-20">
@@ -110,7 +121,10 @@ export function BlogSection({ articles }: { articles: Article[] }) {
           <div className="flex flex-wrap gap-2.5">
             <button
               type="button"
-              onClick={() => setTopic("all")}
+              onClick={() => {
+                setTopic("all");
+                setRailCount(RAIL_PAGE);
+              }}
               className={`rounded-full border px-4 py-2 text-[13px] font-medium transition ${
                 topic === "all"
                   ? "border-[#B87E3B] bg-[#B87E3B] text-white shadow-[0_4px_12px_rgba(184,126,59,0.25)]"
@@ -123,7 +137,10 @@ export function BlogSection({ articles }: { articles: Article[] }) {
               <button
                 key={item.key}
                 type="button"
-                onClick={() => setTopic(item.key)}
+                onClick={() => {
+                  setTopic(item.key);
+                  setRailCount(RAIL_PAGE);
+                }}
                 className={`rounded-full border px-4 py-2 text-[13px] font-medium transition ${
                   topic === item.key
                     ? "border-[#B87E3B] bg-[#B87E3B] text-white shadow-[0_4px_12px_rgba(184,126,59,0.25)]"
@@ -155,16 +172,17 @@ export function BlogSection({ articles }: { articles: Article[] }) {
                 <p className="font-serif text-[14px] text-[#9A8A7A]">{t("articles.empty")}</p>
               </div>
             )}
+            {more > 0 ? (
+              <button
+                type="button"
+                onClick={() => setRailCount((count) => count + RAIL_PAGE)}
+                className="inline-flex items-center justify-center rounded-full border border-[#EAD9B0] bg-white px-5 py-2.5 text-[13px] font-medium text-[#6B4A23] transition hover:bg-[#FFFAE9]"
+              >
+                {t("articles.more")}
+              </button>
+            ) : null}
           </div> : null}
         </div>
-
-        {grid.length ? (
-          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {grid.map((article, index) => (
-              <GridCard key={article.id} article={article} fallback={FALLBACKS[index % FALLBACKS.length]} />
-            ))}
-          </div>
-        ) : null}
 
         <p className="mx-auto mt-6 max-w-[680px] text-center font-serif text-[11px] leading-[1.5] text-[#A99B8C]">{t("articles.foot")}</p>
       </div>
@@ -173,9 +191,9 @@ export function BlogSection({ articles }: { articles: Article[] }) {
 }
 
 function FeaturedCard({ article, fallback }: { article: Article; fallback: string }) {
+  const { t } = usePrefs();
   const src = imageSrc(article.featured_image);
-  const category = articleCategoryName(article);
-  const service = serviceFor(category);
+  const service = articleButton(article, { pooja: t("hero.pooja"), astrologer: t("hero.talk") });
   const badge = badgeFor(article);
   const mins = readMins(article);
   const excerpt = stripPublicPrices(stripHtml(article.excerpt || ""));
@@ -210,7 +228,7 @@ function FeaturedCard({ article, fallback }: { article: Article; fallback: strin
         ) : null}
         <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#F5E8C6]/70 pt-3.5">
           <Link href={`/blog/${article.slug}`} className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#B87E3B] transition hover:gap-2">
-            Read guide →
+            {t("articles.read")} →
           </Link>
           <Link href={service.href} className="inline-flex items-center rounded-full border border-[#EAD9B0] bg-[#FFFBF0] px-4 py-2 text-[12px] font-medium text-[#6B4A23] transition hover:bg-white">
             {service.label}
@@ -222,9 +240,9 @@ function FeaturedCard({ article, fallback }: { article: Article; fallback: strin
 }
 
 function RailCard({ article, fallback }: { article: Article; fallback: string }) {
+  const { t } = usePrefs();
   const src = imageSrc(article.featured_image);
-  const category = articleCategoryName(article);
-  const service = serviceFor(category);
+  const service = articleButton(article, { pooja: t("hero.pooja"), astrologer: t("hero.talk") });
   const badge = badgeFor(article);
   const excerpt = stripPublicPrices(stripHtml(article.excerpt || ""));
 
@@ -244,52 +262,12 @@ function RailCard({ article, fallback }: { article: Article; fallback: string })
         {excerpt ? <p className="mt-1 line-clamp-1 text-[12px] leading-[1.4] text-[#85796C]">{excerpt}</p> : null}
         <div className="mt-2 flex items-center gap-3">
           <Link href={`/blog/${article.slug}`} className="text-[11px] font-medium text-[#8A6A3A] hover:text-[#B87E3B]">
-            Read →
+            {t("articles.read")} →
           </Link>
           <Link href={service.href} className="inline-flex items-center gap-1 rounded-full bg-[#FFFBF0] px-2.5 py-1 text-[10px] font-medium text-[#B87E3B] ring-1 ring-[#EAD9B0] hover:bg-white">
             → {service.label}
           </Link>
         </div>
-      </div>
-    </article>
-  );
-}
-
-function GridCard({ article }: { article: Article; fallback: string }) {
-  const category = articleCategoryName(article);
-  const service = serviceFor(category);
-  const badge = badgeFor(article);
-  const excerpt = stripPublicPrices(stripHtml(article.excerpt || ""));
-  const src = imageSrc(article.featured_image);
-
-  return (
-    <article className="flex flex-col overflow-hidden rounded-[18px] border border-[#EAD9B0] bg-white p-4 transition hover:shadow-[0_10px_24px_-16px_rgba(184,126,59,0.28)]">
-      {src ? (
-        <Link href={`/blog/${article.slug}`} className="relative mb-3 block aspect-[16/9] overflow-hidden rounded-[12px] bg-[#F7F0E2]">
-          <img src={src} alt={article.title} className="h-full w-full object-contain object-center" />
-        </Link>
-      ) : null}
-      <div className="flex items-start justify-between gap-2">
-        {badge ? (
-          <span className="rounded-full bg-[#FFF2D6] px-2.5 py-1 text-[10px] font-semibold tracking-wide text-[#8A5A1F]">
-            {badge}
-          </span>
-        ) : (
-          <span />
-        )}
-        <span className="text-[11px] text-[#9A8A7A]">{readMins(article)} min</span>
-      </div>
-      <h4 className="mt-3 line-clamp-2 font-serif text-[15px] font-semibold leading-[1.35] text-[#221C16]">
-        <Link href={`/blog/${article.slug}`}>{article.title}</Link>
-      </h4>
-      {excerpt ? <p className="mt-2 line-clamp-2 text-[12px] leading-[1.5] text-[#7A6E64]">{excerpt}</p> : null}
-      <div className="mt-4 flex items-center justify-between">
-        <Link href={`/blog/${article.slug}`} className="text-[12px] font-medium text-[#B87E3B] hover:underline">
-          Read guide →
-        </Link>
-        <Link href={service.href} className="text-[11px] font-medium text-[#8A6A3A] underline decoration-[#EAD9B0] underline-offset-4 hover:text-[#B87E3B]">
-          {service.label}
-        </Link>
       </div>
     </article>
   );

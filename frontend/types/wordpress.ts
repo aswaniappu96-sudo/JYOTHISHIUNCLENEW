@@ -152,6 +152,8 @@ export type Article = {
   tags: string[];
   writer_name?: string;
   category_name?: string;
+  action_label?: string;
+  action_kind?: string;
   i18n?: ContentI18n;
 };
 

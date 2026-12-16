@@ -397,6 +397,8 @@ const en = {
   "articles.view": "View all articles",
   "articles.filter": "Filter by topic",
   "articles.all": "All",
+  "articles.read": "Read guide",
+  "articles.more": "More articles",
   "articles.empty": "No articles in this topic. Try All.",
   "articles.serviceNote": "Service-first reading:",
   "articles.serviceNote2": "every guide ends with a pooja or consult you can book today.",
@@ -1083,6 +1085,8 @@ const hi: Record<keyof typeof en, string> = {
   "articles.view": "सभी लेख देखें",
   "articles.filter": "विषय से छाँटें",
   "articles.all": "सभी",
+  "articles.read": "गाइड पढ़ें",
+  "articles.more": "और लेख",
   "articles.empty": "इस विषय में लेख नहीं हैं। सभी आज़माएँ।",
   "articles.serviceNote": "सेवा-पहले पठन:",
   "articles.serviceNote2": "हर गाइड पूजा या परामर्श से खत्म होती है जिसे आज बुक कर सकते हैं।",
@@ -1769,6 +1773,8 @@ const ta: Record<keyof typeof en, string> = {
   "articles.view": "அனைத்து கட்டுரைகளும்",
   "articles.filter": "தலைப்பால் வடிகட்டு",
   "articles.all": "அனைத்தும்",
+  "articles.read": "படியுங்கள்",
+  "articles.more": "மேலும் கட்டுரைகள்",
   "articles.empty": "இந்த தலைப்பில் கட்டுரைகள் இல்லை. அனைத்தையும் முயல்க.",
   "articles.serviceNote": "சேவை முன் படிப்பு:",
   "articles.serviceNote2": "ஒவ்வொரு வழிகாட்டியும் இன்றே பதிவு செய்யக்கூடிய பூஜை அல்லது ஆலோசனையில் முடியும்.",
@@ -2455,6 +2461,8 @@ const ml: Record<keyof typeof en, string> = {
   "articles.view": "എല്ലാ ലേഖനങ്ങളും",
   "articles.filter": "വിഷയം അനുസരിച്ച് ഫിൽട്ടർ",
   "articles.all": "എല്ലാം",
+  "articles.read": "വായിക്കുക",
+  "articles.more": "കൂടുതൽ ലേഖനങ്ങൾ",
   "articles.empty": "ഈ വിഷയത്തിൽ ലേഖനങ്ങളില്ല. എല്ലാം ശ്രമിക്കുക.",
   "articles.serviceNote": "സേവനം ആദ്യം:",
   "articles.serviceNote2": "ഓരോ ഗൈഡും ഇന്ന് ബുക്ക് ചെയ്യാവുന്ന പൂജയോ കൺസൾട്ടേഷനോ ആയി അവസാനിക്കുന്നു.",
@@ -3141,6 +3149,8 @@ const kn: Record<keyof typeof en, string> = {
   "articles.view": "ಎಲ್ಲಾ ಲೇಖನಗಳು",
   "articles.filter": "ವಿಷಯದಿಂದ ಫಿಲ್ಟರ್",
   "articles.all": "ಎಲ್ಲಾ",
+  "articles.read": "ಓದಿ",
+  "articles.more": "ಇನ್ನಷ್ಟು ಲೇಖನಗಳು",
   "articles.empty": "ಈ ವಿಷಯದಲ್ಲಿ ಲೇಖನಗಳಿಲ್ಲ. ಎಲ್ಲಾ ಪ್ರಯತ್ನಿಸಿ.",
   "articles.serviceNote": "ಸೇವೆ ಮೊದಲು:",
   "articles.serviceNote2": "ಪ್ರತಿ ಮಾರ್ಗದರ್ಶಿ ಇಂದು ಬುಕ್ ಮಾಡಬಹುದಾದ ಪೂಜೆ ಅಥವಾ ಸಮಾಲೋಚನೆಯಲ್ಲಿ ಮುಕ್ತಾಯ.",
@@ -3827,6 +3837,8 @@ const te: Record<keyof typeof en, string> = {
   "articles.view": "అన్ని వ్యాసాలు",
   "articles.filter": "విషయం ప్రకారం ఫిల్టర్",
   "articles.all": "అన్నీ",
+  "articles.read": "చదవండి",
+  "articles.more": "మరిన్ని వ్యాసాలు",
   "articles.empty": "ఈ విషయంలో వ్యాసాలు లేవు. అన్నీ ప్రయత్నించండి.",
   "articles.serviceNote": "సేవ ముందు:",
   "articles.serviceNote2": "ప్రతి గైడ్ ఈరోజు బుక్ చేసుకోగల పూజ లేదా సంప్రదింపుతో ముగుస్తుంది.",
@@ -4188,7 +4200,8 @@ export function translate(
     const previous = locale === "ta" ? TA_REPLACED[key] : undefined;
     const ownScript = savedInLocale(locale, saved, builtin);
     const handEdited = Boolean(saved) && saved !== previous && saved !== english && ownScript;
-    text = handEdited ? saved : builtin || english || key;
+    // An empty built-in string is intentional, such as Tamil about.rest.
+    text = handEdited ? saved : builtin ?? english ?? key;
   }
   if (vars) {
     for (const [name, value] of Object.entries(vars)) {

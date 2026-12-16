@@ -181,9 +181,11 @@ class JU_REST_Serialize {
 			'tags'          => is_wp_error( $tags ) ? array() : array_values( $tags ),
 			'writer_name'   => sanitize_text_field( (string) self::meta( $post->ID, 'writer_name' ) ),
 			'category_name' => sanitize_text_field( (string) self::meta( $post->ID, 'category_name' ) ),
+			'action_label'  => sanitize_text_field( (string) self::meta( $post->ID, 'action_label' ) ),
+			'action_kind'   => sanitize_key( (string) self::meta( $post->ID, 'action_kind' ) ),
 			'i18n'          => self::i18n_pack(
 				$post->ID,
-				array( 'title', 'excerpt', 'writer_name', 'category_name', 'content' ),
+				array( 'title', 'excerpt', 'writer_name', 'category_name', 'action_label', 'content' ),
 				array( 'content' )
 			),
 		);

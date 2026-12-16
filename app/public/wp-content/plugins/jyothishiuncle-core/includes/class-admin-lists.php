@@ -22,6 +22,8 @@ class JU_Admin_Lists {
 		add_action( 'manage_product_posts_custom_column', array( __CLASS__, 'product_column' ), 10, 2 );
 		add_filter( 'manage_testimonial_posts_columns', array( __CLASS__, 'testimonial_columns' ) );
 		add_action( 'manage_testimonial_posts_custom_column', array( __CLASS__, 'testimonial_column' ), 10, 2 );
+		add_filter( 'manage_posts_columns', array( __CLASS__, 'article_columns' ) );
+		add_action( 'manage_posts_custom_column', array( __CLASS__, 'article_column' ), 10, 2 );
 		add_action( 'admin_init', array( __CLASS__, 'block_customers' ) );
 		add_filter( 'show_admin_bar', array( __CLASS__, 'admin_bar' ) );
 	}
@@ -53,6 +55,24 @@ class JU_Admin_Lists {
 			return;
 		}
 		echo esc_html( (string) JU_REST_Serialize::meta( $post_id, 'card_label' ) );
+	}
+
+	public static function article_columns( $columns ) {
+		$next = array();
+		foreach ( $columns as $key => $label ) {
+			$next[ $key ] = $label;
+			if ( 'title' === $key ) {
+				$next['action_label'] = 'Button';
+			}
+		}
+		return $next;
+	}
+
+	public static function article_column( $column, $post_id ) {
+		if ( 'action_label' !== $column ) {
+			return;
+		}
+		echo esc_html( (string) JU_REST_Serialize::meta( $post_id, 'action_label' ) );
 	}
 
 	public static function testimonial_columns( $columns ) {
