@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState, type MouseEvent } from "react";
 import { PageHeading, SectionEyebrow } from "@/components/home/SectionHeading";
 import { usePrefs } from "@/components/prefs/PrefsProvider";
-import { CURATED_REVIEWS, type CuratedReview } from "@/lib/curatedTestimonials";
+import { useLocalizedList } from "@/lib/localized";
 import type { Testimonial } from "@/types/wordpress";
 
 const INNER = "relative mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-[56px]";
@@ -44,29 +44,58 @@ function stars(count: number) {
   return "★".repeat(n);
 }
 
-function toCard(item: CuratedReview, index: number): Card {
+function splitIdentity(full: string) {
+  const idx = full.lastIndexOf(",");
+  if (idx < 0) return { name: full.trim(), place: "" };
+  return { name: full.slice(0, idx).trim(), place: full.slice(idx + 1).trim() };
+}
+
+function tagFor(text: string) {
+  const key = text.toLowerCase();
+  if (/homam|homa|பூஜை|ஹோம/.test(key)) return "Homam";
+  if (/prashna|prasnam|பிரசன்ன/.test(key)) return "Prashna";
+  if (/match|marriage|poruth|திருமண/.test(key)) return "Matchmaking";
+  if (/jathak|horoscope|kundali|குண்டலி|ஜாதக/.test(key)) return "Jathakam";
+  if (/yatra|temple|யாத்திரை|கோயில்/.test(key)) return "Temple";
+  if (/rudraksha|yantra|product/.test(key)) return "Products";
+  return "";
+}
+
+function toCard(item: Testimonial, englishName: string, index: number): Card {
+  const base = splitIdentity(englishName || item.name);
+  const local = splitIdentity(item.name);
+  const name = local.name || base.name;
+  const place = local.place || base.place;
+  const quote = item.review?.trim() || "";
   return {
     id: item.id,
-    name: item.name,
-    place: item.place,
-    initial: (item.name.replace(/[^A-Za-z\u0900-\u0D7F]/g, "")[0] || "J").toUpperCase(),
-    quote: item.quote,
+    name,
+    place,
+    initial: (name.replace(/[^A-Za-z\u0900-\u0D7F]/g, "")[0] || "J").toUpperCase(),
+    quote,
     rating: item.rating || 5,
-    image: "",
+    image: item.image?.url || "",
     gradient: GRADIENTS[index % GRADIENTS.length],
-    tag: item.tag,
-    liveTag: liveTagFor(item.quote),
+    tag: tagFor(`${quote} ${englishName}`),
+    liveTag: liveTagFor(quote),
   };
 }
 
-export function Testimonials({ testimonials: _testimonials }: { testimonials: Testimonial[] }) {
+export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
   const { t } = usePrefs();
+  const localized = useLocalizedList(testimonials);
   const streamRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState<Card | null>(null);
   const [helpful, setHelpful] = useState<Record<number, boolean>>({});
 
-  const cards = useMemo(() => CURATED_REVIEWS.map((item, index) => toCard(item, index)), []);
-  const featured = cards.slice(0, 3);
+  const cards = useMemo(() => {
+    const englishName = new Map(testimonials.map((item) => [item.id, item.name]));
+    return [...localized]
+      .filter((item) => item.review?.trim() || item.name?.trim())
+      .sort((a, b) => (a.display_order || 0) - (b.display_order || 0) || a.id - b.id)
+      .map((item, index) => toCard(item, englishName.get(item.id) || item.name, index));
+  }, [localized, testimonials]);
+  const featured = cards.length > 6 ? cards.slice(0, 3) : cards;
   const stream = cards.length ? [...cards, ...cards] : [];
   const avg = cards.length
     ? (cards.reduce((sum, item) => sum + item.rating, 0) / cards.length).toFixed(1)
@@ -142,7 +171,7 @@ export function Testimonials({ testimonials: _testimonials }: { testimonials: Te
                         <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#1FA971] text-[10px] text-white">✓</span>
                       </div>
                       <div className="mt-0.5 text-[12px] font-medium text-[#9C8A6E]">
-                        {item.place} • {item.tag}
+                        {[item.place, item.tag].filter(Boolean).join(" • ")}
                       </div>
                     </div>
                   </div>
@@ -157,9 +186,11 @@ export function Testimonials({ testimonials: _testimonials }: { testimonials: Te
               </div>
               <div className="mt-5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD9B0] bg-[#FFFBF0] px-3 py-1.5 text-[11px] font-semibold text-[#7A5A2E]">
-                    {item.tag}
-                  </span>
+                  {item.tag ? (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD9B0] bg-[#FFFBF0] px-3 py-1.5 text-[11px] font-semibold text-[#7A5A2E]">
+                      {item.tag}
+                    </span>
+                  ) : null}
                   {item.liveTag ? (
                     <span className="inline-flex items-center gap-1 rounded-full border border-[#EAD9B0] bg-white px-2.5 py-1 text-[10px] font-bold tracking-wide text-[#B87E3B] uppercase">
                       <span className="h-1.5 w-1.5 rounded-full bg-[#E84B4B]" /> {item.liveTag}
@@ -210,9 +241,11 @@ export function Testimonials({ testimonials: _testimonials }: { testimonials: Te
                     <span className="text-[12px] text-[#E9B44C]">{stars(item.rating)}</span>
                     <span className="max-w-[280px] truncate text-[13px] font-medium text-[#4A3D2E]">“{item.quote}”</span>
                   </div>
-                  <span className="rounded-full border border-[#EAD9B0] bg-[#FFFBF0] px-2 py-0.5 text-[10px] font-bold tracking-wide text-[#8C6F3A] uppercase">
-                    {item.tag}
-                  </span>
+                  {item.tag ? (
+                    <span className="rounded-full border border-[#EAD9B0] bg-[#FFFBF0] px-2 py-0.5 text-[10px] font-bold tracking-wide text-[#8C6F3A] uppercase">
+                      {item.tag}
+                    </span>
+                  ) : null}
                 </div>
               ))}
             </div>
@@ -273,7 +306,7 @@ export function Testimonials({ testimonials: _testimonials }: { testimonials: Te
                   </span>
                 </div>
                 <div className="text-[12px] text-[#9C8A6E]">
-                  {open.place} • {open.tag}
+                  {[open.place, open.tag].filter(Boolean).join(" • ")}
                 </div>
               </div>
             </div>
@@ -285,9 +318,11 @@ export function Testimonials({ testimonials: _testimonials }: { testimonials: Te
             </div>
             <p className="mt-4 font-serif text-[18px] leading-[1.5] italic text-[#3D2E1E]">“{open.quote}”</p>
             <div className="mt-6 flex flex-wrap gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD9B0] bg-[#FFFBF0] px-3 py-1.5 text-[11px] font-semibold text-[#7A5A2E]">
-                {open.tag}
-              </span>
+              {open.tag ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD9B0] bg-[#FFFBF0] px-3 py-1.5 text-[11px] font-semibold text-[#7A5A2E]">
+                  {open.tag}
+                </span>
+              ) : null}
               {open.liveTag ? (
                 <span className="inline-flex items-center gap-1 rounded-full border border-[#EAD9B0] bg-white px-2.5 py-1 text-[10px] font-bold tracking-wide text-[#B87E3B] uppercase">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#E84B4B]" /> {open.liveTag}
