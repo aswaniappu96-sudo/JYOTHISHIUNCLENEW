@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState, type MouseEvent } from "react";
 import { PageHeading, SectionEyebrow } from "@/components/home/SectionHeading";
 import { usePrefs } from "@/components/prefs/PrefsProvider";
-import { useLocalizedList } from "@/lib/localized";
+import { CURATED_REVIEWS, type CuratedReview } from "@/lib/curatedTestimonials";
 import type { Testimonial } from "@/types/wordpress";
 
 const INNER = "relative mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-[56px]";
@@ -44,58 +44,29 @@ function stars(count: number) {
   return "★".repeat(n);
 }
 
-function splitIdentity(full: string) {
-  const idx = full.lastIndexOf(",");
-  if (idx < 0) return { name: full.trim(), place: "" };
-  return { name: full.slice(0, idx).trim(), place: full.slice(idx + 1).trim() };
-}
-
-function tagFor(text: string) {
-  const key = text.toLowerCase();
-  if (/homam|homa|பூஜை|ஹோம/.test(key)) return "Homam";
-  if (/prashna|prasnam|பிரசன்ன/.test(key)) return "Prashna";
-  if (/match|marriage|poruth|திருமண/.test(key)) return "Matchmaking";
-  if (/jathak|horoscope|kundali|குண்டலி|ஜாதக/.test(key)) return "Jathakam";
-  if (/yatra|temple|யாத்திரை|கோயில்/.test(key)) return "Temple";
-  if (/rudraksha|yantra|product/.test(key)) return "Products";
-  return "";
-}
-
-function toCard(item: Testimonial, englishName: string, index: number): Card {
-  const base = splitIdentity(englishName || item.name);
-  const local = splitIdentity(item.name);
-  const name = local.name || base.name;
-  const place = local.place || base.place;
-  const quote = item.review?.trim() || "";
+function toCard(item: CuratedReview, index: number): Card {
   return {
     id: item.id,
-    name,
-    place,
-    initial: (name.replace(/[^A-Za-z\u0900-\u0D7F]/g, "")[0] || "J").toUpperCase(),
-    quote,
+    name: item.name,
+    place: item.place,
+    initial: (item.name.replace(/[^A-Za-z\u0900-\u0D7F]/g, "")[0] || "J").toUpperCase(),
+    quote: item.quote,
     rating: item.rating || 5,
-    image: item.image?.url || "",
+    image: "",
     gradient: GRADIENTS[index % GRADIENTS.length],
-    tag: tagFor(`${quote} ${englishName}`),
-    liveTag: liveTagFor(quote),
+    tag: item.tag,
+    liveTag: liveTagFor(item.quote),
   };
 }
 
-export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
+export function Testimonials({ testimonials: _testimonials }: { testimonials: Testimonial[] }) {
   const { t } = usePrefs();
-  const localized = useLocalizedList(testimonials);
   const streamRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState<Card | null>(null);
   const [helpful, setHelpful] = useState<Record<number, boolean>>({});
 
-  const cards = useMemo(() => {
-    const englishName = new Map(testimonials.map((item) => [item.id, item.name]));
-    return [...localized]
-      .filter((item) => item.review?.trim() || item.name?.trim())
-      .sort((a, b) => (a.display_order || 0) - (b.display_order || 0) || a.id - b.id)
-      .map((item, index) => toCard(item, englishName.get(item.id) || item.name, index));
-  }, [localized, testimonials]);
-  const featured = cards.length > 6 ? cards.slice(0, 3) : cards;
+  const cards = useMemo(() => CURATED_REVIEWS.map((item, index) => toCard(item, index)), []);
+  const featured = cards.slice(0, 3);
   const stream = cards.length ? [...cards, ...cards] : [];
   const avg = cards.length
     ? (cards.reduce((sum, item) => sum + item.rating, 0) / cards.length).toFixed(1)
