@@ -6,32 +6,37 @@ import { BrandText } from "@/components/brand/BrandText";
 import { BookConsultationButton } from "@/components/portal/BookConsultationButton";
 import { ArticleCard } from "@/components/pages/ArticleCard";
 import { PageHeading, SectionEyebrow } from "@/components/home/SectionHeading";
-import { formatArticleDate, readingMinutes } from "@/lib/html";
+import { articleCategory, formatArticleDate, readingMinutes } from "@/lib/html";
 import { useLocalizedList, useLocalizedPage } from "@/lib/localized";
 import { imageSrc } from "@/lib/media";
 import { whatsappUrl } from "@/lib/whatsapp";
-import type { ArticleCategory } from "@/lib/api/wordpress";
 import type { Article, WPPage } from "@/types/wordpress";
 
 const PAGE_SIZE = 6;
 
 export function ArticlesView({
   articles,
-  categories = [],
   page,
   whatsappNumber,
 }: {
   articles: Article[];
-  categories?: ArticleCategory[];
   page?: WPPage | null;
   whatsappNumber: string;
 }) {
   const items = useLocalizedList(articles);
   const loc = useLocalizedPage(page);
-  const tabs = useMemo(
-    () => categories.filter((item) => item.slug && item.name && item.slug !== "uncategorized"),
-    [categories],
-  );
+  const tabs = useMemo(() => {
+    const seen = new Set<string>();
+    const next: { key: string; label: string }[] = [];
+    for (const item of articles) {
+      const key = articleCategory(item).toLowerCase();
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      const translated = items.find((row) => row.id === item.id);
+      next.push({ key, label: articleCategory(translated || item) || articleCategory(item) });
+    }
+    return next;
+  }, [articles, items]);
 
   const [active, setActive] = useState("all");
   const [shown, setShown] = useState(PAGE_SIZE);
@@ -40,10 +45,8 @@ export function ArticlesView({
     active === "all"
       ? items
       : items.filter((item) => {
-          const selected = tabs.find((tab) => tab.slug === active);
-          if (!selected) return false;
-          const name = selected.name.trim().toLowerCase();
-          return (item.categories || []).some((category) => category.trim().toLowerCase() === name);
+          const original = articles.find((row) => row.id === item.id);
+          return articleCategory(original || item).toLowerCase() === active;
         });
   const featured = filtered[0];
   const rest = filtered.slice(1);
@@ -80,19 +83,19 @@ export function ArticlesView({
             </button>
             {tabs.map((item) => (
               <button
-                key={item.slug}
+                key={item.key}
                 type="button"
                 onClick={() => {
-                  setActive(item.slug);
+                  setActive(item.key);
                   setShown(PAGE_SIZE);
                 }}
                 className={`whitespace-nowrap rounded-full px-5 py-2.5 text-sm transition ${
-                  active === item.slug
+                  active === item.key
                     ? "bg-primary-container font-semibold text-on-primary shadow-[0_0_20px_rgba(229,195,120,0.35)]"
                     : "bg-surface-high/60 text-on-surface backdrop-blur-md hover:bg-surface-highest"
                 }`}
               >
-                {item.name}
+                {item.label}
               </button>
             ))}
           </div>
@@ -123,18 +126,13 @@ export function ArticlesView({
                 ) : (
                   <div className="h-full w-full bg-linear-to-br from-surface-lowest to-secondary-container/50" />
                 )}
-                {(() => {
-                  const cat = (featured.categories || []).find(
-                    (name) => name.trim() && name.toLowerCase() !== "uncategorized",
-                  );
-                  return (
-                    <div className="absolute top-4 left-4 flex items-center gap-2 rounded-md bg-surface-lowest/80 px-3 py-1.5 backdrop-blur-md">
-                      <span className="text-[11px] font-bold tracking-widest text-on-surface uppercase">
-                        {cat || "Featured reading"}
-                      </span>
-                    </div>
-                  );
-                })()}
+                {articleCategory(featured) ? (
+                  <div className="absolute top-4 left-4 flex items-center gap-2 rounded-md bg-surface-lowest/80 px-3 py-1.5 backdrop-blur-md">
+                    <span className="text-[11px] font-bold tracking-widest text-on-surface uppercase">
+                      {articleCategory(featured)}
+                    </span>
+                  </div>
+                ) : null}
               </div>
               <div className="flex flex-col justify-between bg-surface-low/95 p-6 sm:p-10 lg:col-span-5">
                 <div>

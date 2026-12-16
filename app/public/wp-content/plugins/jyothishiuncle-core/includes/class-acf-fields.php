@@ -83,8 +83,11 @@ class JU_ACF_Fields {
 			array(
 				array( 'name' => 'title', 'label' => 'Title', 'type' => 'text' ),
 				array( 'name' => 'excerpt', 'label' => 'Excerpt', 'type' => 'textarea' ),
+				array( 'name' => 'writer_name', 'label' => 'Publisher name', 'type' => 'text' ),
+				array( 'name' => 'category_name', 'label' => 'Category name', 'type' => 'text' ),
 				array( 'name' => 'content', 'label' => 'Article body', 'type' => 'wysiwyg' ),
-			)
+			),
+			'Edit the English title and excerpt above. Edit the English publisher name and category name in the Writer box. Then open Hindi, Tamil, Malayalam, Kannada, or Telugu.'
 		);
 		self::translation_group(
 			'travel_i18n',
@@ -712,9 +715,16 @@ class JU_ACF_Fields {
 					self::field(
 						'field_article_writer_name',
 						'writer_name',
-						'Writer name',
+						'Publisher name',
 						'text',
-						'Shown on the public article page. Leave blank to show JyothishiUncle. This is not the WordPress login name.'
+						'Shown on the article. Leave blank to show MaharshiOm. Translate it in the language tabs. This is not the WordPress login name.'
+					),
+					self::field(
+						'field_article_category_name',
+						'category_name',
+						'Category name',
+						'text',
+						'Shown on the article card and as a filter tab. Example: Homam. Translate it in the language tabs.'
 					),
 				),
 				'location' => self::location( 'post' ),

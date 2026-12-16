@@ -72,9 +72,12 @@ export function readingMinutes(html: string) {
   return Math.max(1, Math.round(words / 180));
 }
 
-export function articleCategory(article: { categories: string[] }) {
-  const name = article.categories.find((item) => item && item.toLowerCase() !== "uncategorized");
-  return name || "Guidance";
+export function articleCategory(article: { categories?: string[]; category_name?: string }) {
+  const hidden = /^(uncategorized|blog)$/i;
+  const custom = article.category_name?.trim() || "";
+  if (custom && !hidden.test(custom)) return custom;
+  const name = (article.categories || []).find((item) => item?.trim() && !hidden.test(item.trim()));
+  return name?.trim() || "";
 }
 
 export function formatArticleDate(iso: string) {

@@ -151,6 +151,7 @@ export type Article = {
   categories: string[];
   tags: string[];
   writer_name?: string;
+  category_name?: string;
   i18n?: ContentI18n;
 };
 

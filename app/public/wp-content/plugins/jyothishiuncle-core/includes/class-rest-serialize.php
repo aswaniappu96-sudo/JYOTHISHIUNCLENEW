@@ -180,9 +180,10 @@ class JU_REST_Serialize {
 			'categories'    => is_wp_error( $cats ) ? array() : array_values( $cats ),
 			'tags'          => is_wp_error( $tags ) ? array() : array_values( $tags ),
 			'writer_name'   => sanitize_text_field( (string) self::meta( $post->ID, 'writer_name' ) ),
+			'category_name' => sanitize_text_field( (string) self::meta( $post->ID, 'category_name' ) ),
 			'i18n'          => self::i18n_pack(
 				$post->ID,
-				array( 'title', 'excerpt', 'content' ),
+				array( 'title', 'excerpt', 'writer_name', 'category_name', 'content' ),
 				array( 'content' )
 			),
 		);

@@ -5,12 +5,11 @@ import { useMemo, useState } from "react";
 import { PageHeading, SectionEyebrow } from "@/components/home/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { usePrefs } from "@/components/prefs/PrefsProvider";
-import { stripHtml, stripPublicPrices } from "@/lib/html";
+import { articleCategory, stripHtml, stripPublicPrices } from "@/lib/html";
 import { useLocalizedList } from "@/lib/localized";
 import { imageSrc } from "@/lib/media";
 import { POOJAS_PATH } from "@/lib/siteRoutes";
 import { useJuList } from "@/lib/useJuList";
-import type { ArticleCategory } from "@/lib/api/wordpress";
 import type { Article } from "@/types/wordpress";
 
 const INNER = "relative mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-[56px]";
@@ -25,7 +24,7 @@ const FALLBACKS = [
 ];
 
 function articleCategoryName(article: Article) {
-  return (article.categories || []).map((item) => item.trim()).find((item) => item && item.toLowerCase() !== "uncategorized") || "";
+  return articleCategory(article);
 }
 
 function serviceFor(category: string) {
@@ -45,31 +44,29 @@ function badgeFor(article: Article) {
   return name ? name.toUpperCase() : null;
 }
 
-export function BlogSection({
-  articles,
-  categories = [],
-}: {
-  articles: Article[];
-  categories?: ArticleCategory[];
-}) {
+export function BlogSection({ articles }: { articles: Article[] }) {
   const { t } = usePrefs();
   const list = useJuList<Article>("/articles", articles);
   const localized = useLocalizedList(list);
   const [topic, setTopic] = useState("all");
-  const tabs = useMemo(
-    () => categories.filter((item) => item.slug && item.name && item.slug !== "uncategorized"),
-    [categories],
-  );
+  const tabs = useMemo(() => {
+    const seen = new Set<string>();
+    const next: { key: string; label: string }[] = [];
+    for (const item of list) {
+      const key = articleCategory(item).toLowerCase();
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      const translated = localized.find((row) => row.id === item.id);
+      next.push({ key, label: articleCategory(translated || item) || articleCategory(item) });
+    }
+    return next;
+  }, [list, localized]);
 
   const filtered = useMemo(() => {
     if (topic === "all") return localized;
-    const selected = tabs.find((item) => item.slug === topic);
-    if (!selected) return localized;
-    const name = selected.name.trim().toLowerCase();
-    return localized.filter((item) =>
-      (item.categories || []).some((category) => category.trim().toLowerCase() === name),
-    );
-  }, [localized, tabs, topic]);
+    const allowed = new Set(list.filter((item) => articleCategory(item).toLowerCase() === topic).map((item) => item.id));
+    return localized.filter((item) => allowed.has(item.id));
+  }, [list, localized, topic]);
 
   if (!localized.length) return null;
 
@@ -124,16 +121,16 @@ export function BlogSection({
             </button>
             {tabs.map((item) => (
               <button
-                key={item.slug}
+                key={item.key}
                 type="button"
-                onClick={() => setTopic(item.slug)}
+                onClick={() => setTopic(item.key)}
                 className={`rounded-full border px-4 py-2 text-[13px] font-medium transition ${
-                  topic === item.slug
+                  topic === item.key
                     ? "border-[#B87E3B] bg-[#B87E3B] text-white shadow-[0_4px_12px_rgba(184,126,59,0.25)]"
                     : "border-[#EAD9B0] bg-white text-[#6B4A23] hover:bg-[#FFFAE9]"
                 }`}
               >
-                {item.name}
+                {item.label}
               </button>
             ))}
             <span className="ml-2 hidden items-center text-[12px] text-[#9A8A7A] md:inline-flex">

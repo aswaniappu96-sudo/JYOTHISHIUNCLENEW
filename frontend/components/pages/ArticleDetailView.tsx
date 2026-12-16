@@ -65,7 +65,7 @@ export function ArticleDetailView({
           <span className="max-w-xs truncate text-primary md:max-w-md">{article.title}</span>
         </nav>
 
-        <SectionEyebrow className="mb-3">{category}</SectionEyebrow>
+        {category ? <SectionEyebrow className="mb-3">{category}</SectionEyebrow> : null}
 
         <PageHeading as="h1" tone="ink" title={article.title} className="mt-1 mb-6 max-w-4xl" />
 
@@ -113,9 +113,11 @@ export function ArticleDetailView({
                 className="h-full w-full object-contain object-center"
               />
             </div>
-            <span className="absolute left-4 top-4 rounded bg-white px-2.5 py-1 text-[11px] font-bold tracking-widest text-primary uppercase shadow-sm">
-              {category}
-            </span>
+            {category ? (
+              <span className="absolute left-4 top-4 rounded bg-white px-2.5 py-1 text-[11px] font-bold tracking-widest text-primary uppercase shadow-sm">
+                {category}
+              </span>
+            ) : null}
           </div>
         </div>
       ) : null}

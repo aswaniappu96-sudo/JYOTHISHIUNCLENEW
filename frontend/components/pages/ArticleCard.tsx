@@ -10,7 +10,7 @@ export function ArticleCard({ article: raw }: { article: Article }) {
   const article = useLocalized(raw);
   const src = imageSrc(article.featured_image);
   const category = articleCategory(article);
-  const showCategory = Boolean(category && category.toLowerCase() !== "uncategorized" && category !== "Guidance");
+  const showCategory = Boolean(category);
   const mins = readingMinutes(article.content || article.excerpt);
 
   return (
