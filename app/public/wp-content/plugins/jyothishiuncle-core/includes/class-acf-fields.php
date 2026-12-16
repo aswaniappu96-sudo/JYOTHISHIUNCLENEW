@@ -126,9 +126,11 @@ class JU_ACF_Fields {
 			'testimonial',
 			array(
 				array( 'name' => 'name', 'label' => 'Name', 'type' => 'text' ),
+				array( 'name' => 'location', 'label' => 'Location', 'type' => 'text' ),
+				array( 'name' => 'service', 'label' => 'Service', 'type' => 'text' ),
 				array( 'name' => 'review', 'label' => 'Review', 'type' => 'textarea' ),
 			),
-			'Edit the English name in the title above, and the English review in Testimonial details. Then open Hindi, Tamil, Malayalam, Kannada, or Telugu.'
+			'Edit the English name in the title above. Edit the English location, service, and review in Testimonial details. Then open Hindi, Tamil, Malayalam, Kannada, or Telugu.'
 		);
 	}
 
@@ -386,6 +388,8 @@ class JU_ACF_Fields {
 				'key'      => 'group_ju_testimonial',
 				'title'    => 'Testimonial details',
 				'fields'   => array(
+					self::field( 'field_testimonial_location', 'location', 'Location', 'text', 'Shown under the name. Example: Chennai. Translate it in the language tabs.' ),
+					self::field( 'field_testimonial_service', 'service', 'Service', 'text', 'Shown next to the location. Example: Homam. Translate it in the language tabs.' ),
 					self::field( 'field_testimonial_review', 'review', 'Review', 'textarea' ),
 					array(
 						'key'           => 'field_testimonial_rating',

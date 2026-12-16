@@ -75,7 +75,14 @@ export function DetailLayout({
               {quotes.map((item) => (
                 <blockquote key={item.id} className="glass-card rounded-3xl p-5">
                   <p className="text-sm leading-relaxed text-on-surface-variant">“{item.review}”</p>
-                  <footer className="mt-3 font-serif text-lg text-primary">{item.name}</footer>
+                  <footer className="mt-3 font-serif text-lg text-primary">
+                    {item.name}
+                    {[item.location, item.service].filter((part) => part?.trim()).length ? (
+                      <span className="mt-1 block font-sans text-xs font-medium text-on-surface-variant">
+                        {[item.location, item.service].filter((part) => part?.trim()).join(" • ")}
+                      </span>
+                    ) : null}
+                  </footer>
                 </blockquote>
               ))}
             </div>

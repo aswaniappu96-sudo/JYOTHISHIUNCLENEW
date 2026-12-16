@@ -267,7 +267,14 @@ export function ProductDetailView({
             {quotes.slice(0, 3).map((item) => (
               <blockquote key={item.id} className="flex flex-col justify-between rounded-2xl bg-surface-container p-6 shadow-md">
                 <p className="text-sm leading-relaxed text-on-surface italic">“{stripPublicPrices(item.review)}”</p>
-                <footer className="mt-4 font-semibold text-primary">{item.name}</footer>
+                <footer className="mt-4 font-semibold text-primary">
+                  {item.name}
+                  {[item.location, item.service].filter((part) => part?.trim()).length ? (
+                    <span className="mt-1 block text-xs font-medium text-on-surface-variant">
+                      {[item.location, item.service].filter((part) => part?.trim()).join(" • ")}
+                    </span>
+                  ) : null}
+                </footer>
               </blockquote>
             ))}
           </div>

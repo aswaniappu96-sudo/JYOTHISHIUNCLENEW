@@ -131,6 +131,8 @@ export type FaqItem = {
 export type Testimonial = {
   id: number;
   name: string;
+  location?: string;
+  service?: string;
   review: string;
   rating: number;
   image: WPImage;

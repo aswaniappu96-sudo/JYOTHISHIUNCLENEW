@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState, type MouseEvent } from "react";
 import { PageHeading, SectionEyebrow } from "@/components/home/SectionHeading";
 import { usePrefs } from "@/components/prefs/PrefsProvider";
-import { CURATED_REVIEWS, type CuratedReview } from "@/lib/curatedTestimonials";
+import { useLocalizedList } from "@/lib/localized";
 import type { Testimonial } from "@/types/wordpress";
 
 const INNER = "relative mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-[56px]";
@@ -44,28 +44,46 @@ function stars(count: number) {
   return "★".repeat(n);
 }
 
-function toCard(item: CuratedReview, index: number): Card {
+function reviewName(name: string, location: string) {
+  const person = name.trim();
+  const place = location.trim();
+  const suffix = place ? `, ${place}` : "";
+  if (suffix && person.toLowerCase().endsWith(suffix.toLowerCase())) {
+    return person.slice(0, -suffix.length).trim();
+  }
+  return person;
+}
+
+function toCard(item: Testimonial, index: number): Card {
+  const place = item.location?.trim() || "";
+  const name = reviewName(item.name || "", place);
   return {
     id: item.id,
-    name: item.name,
-    place: item.place,
-    initial: (item.name.replace(/[^A-Za-z\u0900-\u0D7F]/g, "")[0] || "J").toUpperCase(),
-    quote: item.quote,
+    name,
+    place,
+    initial: (name.replace(/[^A-Za-z\u0900-\u0D7F]/g, "")[0] || "J").toUpperCase(),
+    quote: item.review?.trim() || "",
     rating: item.rating || 5,
-    image: "",
+    image: item.image?.url || "",
     gradient: GRADIENTS[index % GRADIENTS.length],
-    tag: item.tag,
-    liveTag: liveTagFor(item.quote),
+    tag: item.service?.trim() || "",
+    liveTag: liveTagFor(item.review || ""),
   };
 }
 
-export function Testimonials({ testimonials: _testimonials }: { testimonials: Testimonial[] }) {
+export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
   const { t } = usePrefs();
+  const localized = useLocalizedList(testimonials);
   const streamRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState<Card | null>(null);
   const [helpful, setHelpful] = useState<Record<number, boolean>>({});
 
-  const cards = useMemo(() => CURATED_REVIEWS.map((item, index) => toCard(item, index)), []);
+  const cards = useMemo(() => {
+    return [...localized]
+      .filter((item) => item.review?.trim() || item.name?.trim())
+      .sort((a, b) => (a.display_order || 0) - (b.display_order || 0) || a.id - b.id)
+      .map((item, index) => toCard(item, index));
+  }, [localized]);
   const featured = cards.slice(0, 3);
   const stream = cards.length ? [...cards, ...cards] : [];
   const avg = cards.length

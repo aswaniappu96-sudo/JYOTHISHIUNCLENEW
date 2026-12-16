@@ -152,13 +152,15 @@ class JU_REST_Serialize {
 		return array(
 			'id'            => $post->ID,
 			'name'          => self::title( $post ),
+			'location'      => (string) self::meta( $post->ID, 'location' ),
+			'service'       => (string) self::meta( $post->ID, 'service' ),
 			'review'        => (string) self::meta( $post->ID, 'review' ),
 			'rating'        => (int) self::meta( $post->ID, 'rating', 5 ),
 			'image'         => self::image( get_post_thumbnail_id( $post ) ),
 			'display_order' => (int) self::meta( $post->ID, 'display_order', 10 ),
 			'i18n'          => self::i18n_pack(
 				$post->ID,
-				array( 'name', 'review' )
+				array( 'name', 'location', 'service', 'review' )
 			),
 		);
 	}
