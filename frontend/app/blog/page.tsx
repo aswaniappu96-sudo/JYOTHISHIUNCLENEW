@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ArticlesView } from "@/components/pages/ArticlesView";
-import { getArticles, getPage, getSettings, settleApi } from "@/lib/api/wordpress";
+import { getArticleCategories, getArticles, getPage, getSettings, settleApi } from "@/lib/api/wordpress";
 
 export const dynamic = "force-dynamic";
 
@@ -10,15 +10,17 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogPage() {
-  const [articles, page, settings] = await Promise.all([
+  const [articles, page, settings, categories] = await Promise.all([
     settleApi(getArticles(), []),
     settleApi(getPage("articles"), null),
     settleApi(getSettings(), null),
+    settleApi(getArticleCategories(), []),
   ]);
 
   return (
     <ArticlesView
       articles={articles}
+      categories={categories}
       page={page}
       whatsappNumber={settings?.whatsapp_number || ""}
     />

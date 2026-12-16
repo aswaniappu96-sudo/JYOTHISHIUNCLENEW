@@ -11,12 +11,12 @@ import { ProductSection } from "@/components/home/ProductSection";
 import { ServicesPathSection } from "@/components/home/ServicesPathSection";
 import { Testimonials } from "@/components/home/Testimonials";
 import { TravelSection } from "@/components/home/TravelSection";
-import { getHomePayload } from "@/lib/api/wordpress";
+import { getArticleCategories, getHomePayload } from "@/lib/api/wordpress";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const data = await getHomePayload();
+  const [data, articleCategories] = await Promise.all([getHomePayload(), getArticleCategories()]);
 
   return (
     <div>
@@ -47,7 +47,7 @@ export default async function HomePage() {
         <ProductSection products={data.products} whatsappNumber={data.settings.whatsapp_number} />
         <TravelSection travel={data.travel} whatsappNumber={data.settings.whatsapp_number} />
         <Testimonials testimonials={data.testimonials} />
-        <BlogSection articles={data.articles} />
+        <BlogSection articles={data.articles} categories={articleCategories} />
         <CtaSection
           whatsappNumber={data.settings.whatsapp_number}
           phone={data.settings.phone_number}

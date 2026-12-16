@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { wpFetch, wpFetchOptional } from "@/lib/api/client";
+import { wordpressFallbackOrigin, wordpressOrigin, wpFetch, wpFetchOptional } from "@/lib/api/client";
 import { rewriteBrandDeep } from "@/lib/brand";
 import { decodeWpText } from "@/lib/html";
 import { stripOmanDeep } from "@/lib/publicCopy";
@@ -147,6 +147,47 @@ export async function getFAQs() {
 export async function getTestimonials() {
   return publicSite(await settleApi(wpFetch<Testimonial[]>("/testimonials"), []));
 }
+
+export type ArticleCategory = { name: string; slug: string };
+
+export const getArticleCategories = cache(async (): Promise<ArticleCategory[]> => {
+  const origins = [wordpressOrigin(), wordpressFallbackOrigin()].filter(
+    (origin, index, all) => origin && all.indexOf(origin) === index,
+  );
+  for (const origin of origins) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), origin.includes("127.0.0.1") || origin.includes("localhost") ? 4000 : 12000);
+    try {
+      const response = await fetch(`${origin}/wp-json/wp/v2/categories?per_page=100`, {
+        cache: "no-store",
+        headers: { Accept: "application/json" },
+        signal: controller.signal,
+      });
+      if (!response.ok) continue;
+      const rows = (await response.json()) as { name?: string; slug?: string }[];
+      if (!Array.isArray(rows)) continue;
+      return publicSite(
+        rows
+          .filter((row) => {
+            const slug = (row.slug || "").toLowerCase();
+            const name = (row.name || "").toLowerCase();
+            return slug && slug !== "uncategorized" && name !== "uncategorized";
+          })
+          .map((row) => ({
+            name: decodeWpText(String(row.name || "")).trim(),
+            slug: String(row.slug),
+          }))
+          .filter((row) => row.name)
+          .sort((a, b) => a.name.localeCompare(b.name)),
+      );
+    } catch {
+      continue;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+  return [];
+});
 
 export async function getPage(slug: string) {
   const page = await wpFetchOptional<WPPage>(`/pages/${slug}`);

@@ -10,32 +10,41 @@ import { formatArticleDate, readingMinutes } from "@/lib/html";
 import { useLocalizedList, useLocalizedPage } from "@/lib/localized";
 import { imageSrc } from "@/lib/media";
 import { whatsappUrl } from "@/lib/whatsapp";
+import type { ArticleCategory } from "@/lib/api/wordpress";
 import type { Article, WPPage } from "@/types/wordpress";
 
 const PAGE_SIZE = 6;
 
 export function ArticlesView({
   articles,
+  categories = [],
   page,
   whatsappNumber,
 }: {
   articles: Article[];
+  categories?: ArticleCategory[];
   page?: WPPage | null;
   whatsappNumber: string;
 }) {
   const items = useLocalizedList(articles);
   const loc = useLocalizedPage(page);
-  const categories = useMemo(() => {
-    const names = [...new Set(articles.flatMap((item) => item.categories).filter(Boolean))].filter(
-      (name) => name.toLowerCase() !== "uncategorized",
-    );
-    return names;
-  }, [articles]);
+  const tabs = useMemo(
+    () => categories.filter((item) => item.slug && item.name && item.slug !== "uncategorized"),
+    [categories],
+  );
 
-  const [active, setActive] = useState("All");
+  const [active, setActive] = useState("all");
   const [shown, setShown] = useState(PAGE_SIZE);
 
-  const filtered = active === "All" ? items : items.filter((item) => item.categories.includes(active));
+  const filtered =
+    active === "all"
+      ? items
+      : items.filter((item) => {
+          const selected = tabs.find((tab) => tab.slug === active);
+          if (!selected) return false;
+          const name = selected.name.trim().toLowerCase();
+          return (item.categories || []).some((category) => category.trim().toLowerCase() === name);
+        });
   const featured = filtered[0];
   const rest = filtered.slice(1);
   const visible = rest.slice(0, shown);
@@ -53,43 +62,41 @@ export function ArticlesView({
           {loc?.hero_copy ||
             "Quiet reading on pooja, consultation, and temple journeys — written for families seeking clear, traditional guidance."}
         </p>
-        {categories.length ? (
-          <div className="mt-8 w-full max-w-5xl">
-            <div className="no-scrollbar flex items-center justify-start gap-2.5 overflow-x-auto pb-2 md:justify-center">
+        <div className="mt-8 w-full max-w-5xl">
+          <div className="no-scrollbar flex items-center justify-start gap-2.5 overflow-x-auto pb-2 md:justify-center">
+            <button
+              type="button"
+              onClick={() => {
+                setActive("all");
+                setShown(PAGE_SIZE);
+              }}
+              className={`whitespace-nowrap rounded-full px-5 py-2.5 text-sm transition ${
+                active === "all"
+                  ? "bg-primary-container font-semibold text-on-primary shadow-[0_0_20px_rgba(229,195,120,0.35)]"
+                  : "bg-surface-high/60 text-on-surface backdrop-blur-md hover:bg-surface-highest"
+              }`}
+            >
+              All articles ({articles.length})
+            </button>
+            {tabs.map((item) => (
               <button
+                key={item.slug}
                 type="button"
                 onClick={() => {
-                  setActive("All");
+                  setActive(item.slug);
                   setShown(PAGE_SIZE);
                 }}
                 className={`whitespace-nowrap rounded-full px-5 py-2.5 text-sm transition ${
-                  active === "All"
+                  active === item.slug
                     ? "bg-primary-container font-semibold text-on-primary shadow-[0_0_20px_rgba(229,195,120,0.35)]"
                     : "bg-surface-high/60 text-on-surface backdrop-blur-md hover:bg-surface-highest"
                 }`}
               >
-                All articles ({articles.length})
+                {item.name}
               </button>
-              {categories.map((name) => (
-                <button
-                  key={name}
-                  type="button"
-                  onClick={() => {
-                    setActive(name);
-                    setShown(PAGE_SIZE);
-                  }}
-                  className={`whitespace-nowrap rounded-full px-5 py-2.5 text-sm transition ${
-                    active === name
-                      ? "bg-primary-container font-semibold text-on-primary shadow-[0_0_20px_rgba(229,195,120,0.35)]"
-                      : "bg-surface-high/60 text-on-surface backdrop-blur-md hover:bg-surface-highest"
-                  }`}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
+            ))}
           </div>
-        ) : null}
+        </div>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-[11px] font-bold tracking-widest text-on-surface-variant/70 uppercase">
           <span className="flex items-center gap-1.5">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />

@@ -10,12 +10,10 @@ import { useLocalizedList } from "@/lib/localized";
 import { imageSrc } from "@/lib/media";
 import { POOJAS_PATH } from "@/lib/siteRoutes";
 import { useJuList } from "@/lib/useJuList";
+import type { ArticleCategory } from "@/lib/api/wordpress";
 import type { Article } from "@/types/wordpress";
 
 const INNER = "relative mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-[56px]";
-
-const TOPICS = ["All", "Dosha", "Remedies", "Temples", "Horoscope", "Prashna"] as const;
-type Topic = (typeof TOPICS)[number];
 
 const FALLBACKS = [
   "from-[#FFF5D6] via-[#FFE9A8] to-[#F9D48B]",
@@ -26,22 +24,12 @@ const FALLBACKS = [
   "from-[#FFECEC] via-[#FFD6D6] to-[#FFBABA]",
 ];
 
-function articleTopic(article: Article): Exclude<Topic, "All"> | "Guidance" {
-  const hay = [...(article.categories || []), ...(article.tags || []), article.title, article.excerpt]
-    .join(" ")
-    .toLowerCase();
-  if (/dosha|sade.?sati|mangal|shani|nadi/.test(hay)) return "Dosha";
-  if (/remed|parihara|mantra|gemstone/.test(hay)) return "Remedies";
-  if (/temple|guruvayur|darshan|archana|sanctum/.test(hay)) return "Temples";
-  if (/kundli|kundali|jathak|horoscope|match|guna milan/.test(hay)) return "Horoscope";
-  if (/prashna|prasnam|horary/.test(hay)) return "Prashna";
-  const cat = (article.categories?.[0] || "").trim();
-  if (TOPICS.includes(cat as Topic) && cat !== "All") return cat as Exclude<Topic, "All">;
-  return "Guidance";
+function articleCategoryName(article: Article) {
+  return (article.categories || []).map((item) => item.trim()).find((item) => item && item.toLowerCase() !== "uncategorized") || "";
 }
 
-function serviceFor(topic: string) {
-  if (topic === "Temples" || topic === "Dosha") {
+function serviceFor(category: string) {
+  if (/temple|pooja|homam|dosha|remed/i.test(category)) {
     return { label: "Book pooja", href: POOJAS_PATH };
   }
   return { label: "Talk to astrologer", href: "/#consultation" };
@@ -52,45 +40,42 @@ function readMins(article: Article) {
   return Math.max(3, Math.min(8, Math.round(text.length / 280) || 3));
 }
 
-function categoryLabel(topic: string) {
-  if (topic === "Dosha") return "DOSHA & REMEDIES";
-  if (topic === "Horoscope") return "HOROSCOPE MATCHING";
-  if (topic === "Temples") return "TEMPLE STORIES";
-  if (topic === "Prashna") return "PRASHNA GUIDE";
-  if (topic === "Remedies") return "DAILY REMEDIES";
-  return topic.toUpperCase();
-}
-
-function isUncategorized(article: Article) {
-  const cats = (article.categories || []).map((item) => item.trim()).filter(Boolean);
-  if (!cats.length) return true;
-  return cats.every((item) => item.toLowerCase() === "uncategorized");
-}
-
 function badgeFor(article: Article) {
-  const topic = articleTopic(article);
-  if (isUncategorized(article) && topic === "Guidance") return null;
-  if (topic === "Guidance") return null;
-  return categoryLabel(topic);
+  const name = articleCategoryName(article);
+  return name ? name.toUpperCase() : null;
 }
 
-export function BlogSection({ articles }: { articles: Article[] }) {
+export function BlogSection({
+  articles,
+  categories = [],
+}: {
+  articles: Article[];
+  categories?: ArticleCategory[];
+}) {
   const { t } = usePrefs();
   const list = useJuList<Article>("/articles", articles);
   const localized = useLocalizedList(list);
-  const [topic, setTopic] = useState<Topic>("All");
+  const [topic, setTopic] = useState("all");
+  const tabs = useMemo(
+    () => categories.filter((item) => item.slug && item.name && item.slug !== "uncategorized"),
+    [categories],
+  );
 
   const filtered = useMemo(() => {
-    if (topic === "All") return localized;
-    const allowed = new Set(list.filter((item) => articleTopic(item) === topic).map((item) => item.id));
-    return localized.filter((item) => allowed.has(item.id));
-  }, [list, localized, topic]);
+    if (topic === "all") return localized;
+    const selected = tabs.find((item) => item.slug === topic);
+    if (!selected) return localized;
+    const name = selected.name.trim().toLowerCase();
+    return localized.filter((item) =>
+      (item.categories || []).some((category) => category.trim().toLowerCase() === name),
+    );
+  }, [localized, tabs, topic]);
 
   if (!localized.length) return null;
 
-  const featured = filtered[0] || localized[0];
+  const featured = filtered[0];
   const rail = filtered.slice(1, 5);
-  const grid = (topic === "All" ? localized.slice(5) : filtered).slice(0, 6);
+  const grid = (topic === "all" ? filtered.slice(5) : filtered).slice(0, 6);
 
   return (
     <section id="articles" className="relative w-full overflow-hidden scroll-mt-36 py-12 md:py-16 lg:py-20">
@@ -126,18 +111,29 @@ export function BlogSection({ articles }: { articles: Article[] }) {
             <span className="text-[12px] tracking-[0.18em] text-[#9A8A7A]">{t("articles.filter")}</span>
           </div>
           <div className="flex flex-wrap gap-2.5">
-            {TOPICS.map((item) => (
+            <button
+              type="button"
+              onClick={() => setTopic("all")}
+              className={`rounded-full border px-4 py-2 text-[13px] font-medium transition ${
+                topic === "all"
+                  ? "border-[#B87E3B] bg-[#B87E3B] text-white shadow-[0_4px_12px_rgba(184,126,59,0.25)]"
+                  : "border-[#EAD9B0] bg-white text-[#6B4A23] hover:bg-[#FFFAE9]"
+              }`}
+            >
+              {t("articles.all")}
+            </button>
+            {tabs.map((item) => (
               <button
-                key={item}
+                key={item.slug}
                 type="button"
-                onClick={() => setTopic(item)}
+                onClick={() => setTopic(item.slug)}
                 className={`rounded-full border px-4 py-2 text-[13px] font-medium transition ${
-                  topic === item
+                  topic === item.slug
                     ? "border-[#B87E3B] bg-[#B87E3B] text-white shadow-[0_4px_12px_rgba(184,126,59,0.25)]"
                     : "border-[#EAD9B0] bg-white text-[#6B4A23] hover:bg-[#FFFAE9]"
                 }`}
               >
-                {item === "All" ? t("articles.all") : item}
+                {item.name}
               </button>
             ))}
             <span className="ml-2 hidden items-center text-[12px] text-[#9A8A7A] md:inline-flex">
@@ -147,8 +143,12 @@ export function BlogSection({ articles }: { articles: Article[] }) {
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">
-          <FeaturedCard article={featured} fallback={FALLBACKS[0]} />
-          <div className="flex min-h-0 flex-col gap-4">
+          {featured ? <FeaturedCard article={featured} fallback={FALLBACKS[0]} /> : (
+            <div className="rounded-[18px] border border-dashed border-[#EAD9B0] bg-white/60 p-8 text-center lg:col-span-2">
+              <p className="font-serif text-[14px] text-[#9A8A7A]">{t("articles.empty")}</p>
+            </div>
+          )}
+          {featured ? <div className="flex min-h-0 flex-col gap-4">
             {rail.length ? (
               rail.map((article, index) => (
                 <RailCard key={article.id} article={article} fallback={FALLBACKS[(index + 1) % FALLBACKS.length]} />
@@ -158,7 +158,7 @@ export function BlogSection({ articles }: { articles: Article[] }) {
                 <p className="font-serif text-[14px] text-[#9A8A7A]">{t("articles.empty")}</p>
               </div>
             )}
-          </div>
+          </div> : null}
         </div>
 
         {grid.length ? (
@@ -177,8 +177,8 @@ export function BlogSection({ articles }: { articles: Article[] }) {
 
 function FeaturedCard({ article, fallback }: { article: Article; fallback: string }) {
   const src = imageSrc(article.featured_image);
-  const topic = articleTopic(article);
-  const service = serviceFor(topic);
+  const category = articleCategoryName(article);
+  const service = serviceFor(category);
   const badge = badgeFor(article);
   const mins = readMins(article);
   const excerpt = stripPublicPrices(stripHtml(article.excerpt || ""));
@@ -226,8 +226,8 @@ function FeaturedCard({ article, fallback }: { article: Article; fallback: strin
 
 function RailCard({ article, fallback }: { article: Article; fallback: string }) {
   const src = imageSrc(article.featured_image);
-  const topic = articleTopic(article);
-  const service = serviceFor(topic);
+  const category = articleCategoryName(article);
+  const service = serviceFor(category);
   const badge = badgeFor(article);
   const excerpt = stripPublicPrices(stripHtml(article.excerpt || ""));
 
@@ -259,8 +259,8 @@ function RailCard({ article, fallback }: { article: Article; fallback: string })
 }
 
 function GridCard({ article }: { article: Article; fallback: string }) {
-  const topic = articleTopic(article);
-  const service = serviceFor(topic);
+  const category = articleCategoryName(article);
+  const service = serviceFor(category);
   const badge = badgeFor(article);
   const excerpt = stripPublicPrices(stripHtml(article.excerpt || ""));
   const src = imageSrc(article.featured_image);

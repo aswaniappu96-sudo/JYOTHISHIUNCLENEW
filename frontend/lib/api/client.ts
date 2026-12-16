@@ -5,7 +5,7 @@ const GET_CACHE_MS = 60_000;
 const getCache = new Map<string, { expires: number; data: unknown }>();
 const getInflight = new Map<string, Promise<unknown>>();
 
-function wordpressOrigin() {
+export function wordpressOrigin() {
   const fromEnv = process.env.WORDPRESS_URL?.replace(/\/$/, "");
   const retired =
     !fromEnv ||
@@ -18,7 +18,7 @@ function wordpressOrigin() {
   return DEFAULT_WP_URL;
 }
 
-function wordpressFallbackOrigin() {
+export function wordpressFallbackOrigin() {
   return (process.env.WORDPRESS_FALLBACK_URL || FALLBACK_WP_URL).replace(/\/$/, "");
 }
 
