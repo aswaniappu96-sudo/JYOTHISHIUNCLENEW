@@ -130,11 +130,19 @@ function specialtyTags(text: string) {
     .slice(0, 4);
 }
 
+const SAMPLE_ASTROLOGER = /^(sri-devadathan-namboothiri|pandit-radhakrishnan-shastri|vidushi-gayatri-devi|acharya-shankaranarayana-bhat)(?:-\d+)?$/;
+
+/** Placeholder names seeded by the plugin. They are not the astrologers on the site. */
+export function isSampleAstrologer(person: { slug?: string }) {
+  return SAMPLE_ASTROLOGER.test(person.slug || "");
+}
+
 export function buildAstrologerViews(list: Astrologer[], locale: Locale = "en"): AstrologerView[] {
-  const ids = list.map((person) => Number(person.id) || 0);
+  const people = list.filter((person) => !isSampleAstrologer(person));
+  const ids = people.map((person) => Number(person.id) || 0);
   const newest = new Set([...ids].sort((a, b) => b - a).slice(0, Math.min(2, ids.length)));
 
-  return list.map((raw, index) => {
+  return people.map((raw, index) => {
     const person = withLocale(raw, locale);
     const meta = PORTRAITS[index % PORTRAITS.length];
     const name = decodeWpText(person.title || "");

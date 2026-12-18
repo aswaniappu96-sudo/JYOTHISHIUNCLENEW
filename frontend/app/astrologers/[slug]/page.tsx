@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { AstrologerProfileView } from "@/components/pages/AstrologerProfileView";
-import { astrologerNameSlug } from "@/lib/astrologer-display";
+import { astrologerNameSlug, isSampleAstrologer } from "@/lib/astrologer-display";
 import { fallbackSettings, getAstrologers, getSettings, resolveAstrologer, settleApi } from "@/lib/api/wordpress";
 
 export const dynamic = "force-dynamic";
@@ -26,7 +26,7 @@ export async function generateMetadata({
 export default async function AstrologerProfilePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const item = await resolveAstrologer(slug);
-  if (!item) notFound();
+  if (!item || isSampleAstrologer(item)) notFound();
   const canonical = astrologerNameSlug(item.title, item.slug);
   if (canonical && canonical !== slug) redirect(`/astrologers/${canonical}`);
   const [settings, astrologers] = await Promise.all([

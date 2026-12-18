@@ -493,7 +493,7 @@ class JU_REST {
 	}
 
 	public static function remove_restored_sample_astrologers() {
-		if ( get_option( 'ju_astrologer_sample_cleanup' ) ) {
+		if ( '2' === (string) get_option( 'ju_astrologer_sample_cleanup' ) ) {
 			return;
 		}
 
@@ -504,27 +504,30 @@ class JU_REST {
 			'acharya-shankaranarayana-bhat',
 		);
 
-		foreach ( $samples as $slug ) {
-			$post = get_page_by_path( $slug, OBJECT, 'astrologer' );
-			if ( ! $post ) {
-				continue;
+		$posts = get_posts(
+			array(
+				'post_type'        => 'astrologer',
+				'post_status'      => 'any',
+				'posts_per_page'   => -1,
+				'suppress_filters' => true,
+			)
+		);
+
+		foreach ( $posts as $post ) {
+			$slug = (string) $post->post_name;
+			$match = false;
+			foreach ( $samples as $sample ) {
+				if ( $slug === $sample || 0 === strpos( $slug, $sample . '-' ) ) {
+					$match = true;
+					break;
+				}
 			}
-			$renamed = get_posts(
-				array(
-					'post_type'        => 'astrologer',
-					'post_status'      => 'any',
-					'posts_per_page'   => 1,
-					'meta_key'         => '_wp_old_slug',
-					'meta_value'       => $slug,
-					'suppress_filters' => true,
-				)
-			);
-			if ( $renamed && (int) $renamed[0]->ID !== (int) $post->ID ) {
-				wp_delete_post( $post->ID, true );
+			if ( $match ) {
+				wp_trash_post( $post->ID );
 			}
 		}
 
-		update_option( 'ju_astrologer_sample_cleanup', '1', false );
+		update_option( 'ju_astrologer_sample_cleanup', '2', false );
 	}
 
 	public static function sync_astrologer_slugs() {

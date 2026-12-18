@@ -77,7 +77,6 @@ class JU_Sample_Content {
 	}
 
 	public static function maybe_seed_extras() {
-		self::astrologers();
 		self::vendors();
 		self::pages();
 		self::ensure_contact_page();
