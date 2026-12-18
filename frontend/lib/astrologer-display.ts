@@ -132,6 +132,13 @@ function specialtyTags(text: string) {
 
 const SAMPLE_ASTROLOGER = /^(sri-devadathan-namboothiri|pandit-radhakrishnan-shastri|vidushi-gayatri-devi|acharya-shankaranarayana-bhat)(?:-\d+)?$/;
 
+const TAMIL_NAME: Record<string, string> = {
+  sreekumar: "ஸ்ரீகுமார்",
+  jayakumar: "ஜெயக்குமார்",
+  "sasi-kumar-panicker": "சசிகுமார் பணிக்கர்",
+  "m-p-r-panicker": "எம்.பி.ஆர். பணிக்கர்",
+};
+
 /** Placeholder names seeded by the plugin. They are not the astrologers on the site. */
 export function isSampleAstrologer(person: { slug?: string }) {
   return SAMPLE_ASTROLOGER.test(person.slug || "");
@@ -145,7 +152,7 @@ export function buildAstrologerViews(list: Astrologer[], locale: Locale = "en"):
   return people.map((raw, index) => {
     const person = withLocale(raw, locale);
     const meta = PORTRAITS[index % PORTRAITS.length];
-    const name = decodeWpText(person.title || "");
+    const name = decodeWpText((locale === "ta" && TAMIL_NAME[raw.slug]) || person.title || "");
     const location = decodeWpText(person.location || "") || meta.location;
     const specialty = publicSpecialtyLine(decodeWpText(person.specialty || person.short_description || ""));
     const summary = decodeWpText(person.short_description || "");
